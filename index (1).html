@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talantul în Negoț - Test Biblic: Cartea 1 Samuel</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #d97706;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --error: #dc2626;
+            --error-bg: #fee2e2;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #172554);
+            color: white;
+            padding: 30px 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.3);
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .controls {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        select, button {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        select {
+            background-color: white;
+            color: var(--text);
+            font-weight: 600;
+            min-width: 220px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b45309;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: #f1f5f9;
+            color: var(--text);
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .chapter-tag {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: var(--text);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 15px 20px;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1.05rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.15s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: #eff6ff;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--border);
+            font-weight: bold;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option-btn.correct .option-letter {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option-btn.wrong {
+            background-color: var(--error-bg);
+            border-color: var(--error);
+            color: #7f1d1d;
+        }
+
+        .option-btn.wrong .option-letter {
+            background-color: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .feedback-box {
+            margin-top: 22px;
+            padding: 18px 20px;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct {
+            background-color: var(--success-bg);
+            border-left: 5px solid var(--success);
+            color: #14532d;
+        }
+
+        .feedback-box.wrong {
+            background-color: var(--error-bg);
+            border-left: 5px solid var(--error);
+            color: #7f1d1d;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.7);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .nav-actions {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--secondary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .summary-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--secondary) 0%, var(--border) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .score-percent {
+            position: relative;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .chap-pill {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chap-pill.mastered {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            select, button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="badge">Pregătire Concurs • Talantul în Negoț</div>
+        <h1>Cartea 1 Samuel (Capitolele 1 – 31)</h1>
+        <p>Teste interactive din toate cele 31 de capitole, cu verificarea răspunsului imediat după fiecare întrebare</p>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-value" id="global-percent">0%</div>
+            <div class="stat-label">Cunoaștere Totală 1 Samuel</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="global-correct">0 / 62</div>
+            <div class="stat-label">Întrebări Știute (Total)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="session-score">0%</div>
+            <div class="stat-label">Scor Sesiune Curentă</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="chapter-select" style="font-weight: 700;">Alege modul de testare:</label>
+            <select id="chapter-select">
+                <option value="all">Toată cartea 1 Samuel (Cap. 1–31)</option>
+                <option value="random20">Simulare Concurs (20 întrebări aleatorii)</option>
+                <option value="unanswered">Doar întrebările neînvățate / greșite</option>
+            </select>
+            <button class="btn-primary" onclick="startQuiz()">Începe Testul</button>
+        </div>
+        <button class="btn-outline" onclick="resetProgress()">Resetează Progresul</button>
+    </div>
+
+    <div class="quiz-card" id="quiz-area">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div id="question-container">
+            <div class="question-meta">
+                <span class="chapter-tag" id="q-chapter">Capitolul 1</span>
+                <span id="q-counter">Întrebarea 1 din 62</span>
+            </div>
+
+            <div class="question-text" id="q-text">Se încarcă întrebarea...</div>
+
+            <div class="options-list" id="options-list"></div>
+
+            <div class="feedback-box" id="feedback-box">
+                <div class="feedback-title" id="feedback-title"></div>
+                <div id="feedback-explanation"></div>
+                <div class="verse-ref" id="feedback-verse"></div>
+            </div>
+
+            <div class="nav-actions">
+                <span id="session-tally" style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">Corecte în acest test: 0</span>
+                <button class="btn-secondary" id="next-btn" onclick="nextQuestion()" style="display: none;">Următoarea întrebare ➔</button>
+            </div>
+        </div>
+
+        <div id="summary-container" class="summary-screen" style="display: none;">
+            <h2>Rezultatul Sesiunii</h2>
+            <div class="score-circle" id="summary-circle">
+                <span class="score-percent" id="summary-percent">0%</span>
+            </div>
+            <p id="summary-text" style="font-size: 1.15rem; margin-bottom: 20px;"></p>
+            <button class="btn-primary" onclick="startQuiz()">Reia acest test</button>
+            <button class="btn-secondary" onclick="selectAllAndStart()">Testează toată cartea (Cap. 1–31)</button>
+
+            <h3 style="margin-top: 30px; text-align: left; font-size: 1.1rem; color: var(--primary);">Progresul tău pe capitole (1 Samuel 1–31):</h3>
+            <div class="chapter-grid" id="chapter-grid"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Baza de date cu întrebări detaliate stil "Talantul în Negoț" pentru TOATE cele 31 de capitole din 1 Samuel
+const questionsDB = [
+    // Capitolul 1
+    {
+        id: "1_1", chapter: 1,
+        q: "Din ce seminție era Elcana, tatăl lui Samuel, și din ce cetate venea el?",
+        options: ["Seminția lui Efraim, din Ramataim-Țofim", "Seminția lui Levi, din Silo", "Seminția lui Beniamin, din Ghibea", "Seminția lui Iuda, din Betleem"],
+        correct: 0,
+        ref: "1 Samuel 1:1",
+        exp: "Elcana era fiul lui Ieroham, efraimit din Ramataim-Țofim, din muntele lui Efraim."
+    },
+    {
+        id: "1_2", chapter: 1,
+        q: "Câți tauri a adus Ana când l-a înțărcat pe Samuel și l-a dus la Casa Domnului din Silo?",
+        options: ["Un taur de trei ani", "Doi tauri grași", "Trei tauri", "Șapte miei și un taur"],
+        correct: 2,
+        ref: "1 Samuel 1:24",
+        exp: "După ce l-a înțărcat, Ana l-a suit cu ea și a luat trei tauri, o efă de făină și un burduf cu vin."
+    },
+    // Capitolul 2
+    {
+        id: "2_1", chapter: 2,
+        q: "Cum se numeau cei doi fii nelegiuiți ai preotului Eli, care nu cunoșteau pe Domnul?",
+        options: ["Hofni și Fineas", "Ioel și Abia", "Nadab și Abihu", "Eleazar și Itamar"],
+        correct: 0,
+        ref: "1 Samuel 2:12",
+        exp: "Fiii lui Eli erau Hofni și Fineas, numiți oameni fără valoare, care necinsteau jertfele Domnului."
+    },
+    {
+        id: "2_2", chapter: 2,
+        q: "Câți copii a mai născut Ana după ce Eli l-a binecuvântat pe Elcana și pe soția lui?",
+        options: ["Trei fii și două fiice", "Doi fii și trei fiice", "Patru fii și o fiică", "Cinci fii"],
+        correct: 0,
+        ref: "1 Samuel 2:21",
+        exp: "Domnul a cercetat pe Ana și ea a mai născut trei fii și două fiice, în timp ce tânărul Samuel creștea înaintea Domnului."
+    },
+    // Capitolul 3
+    {
+        id: "3_1", chapter: 3,
+        q: "De câte ori l-a strigat Domnul pe Samuel în noaptea în care i S-a descoperit la Silo?",
+        options: ["De patru ori", "De trei ori", "De două ori", "De șapte ori"],
+        correct: 0,
+        ref: "1 Samuel 3:4-10",
+        exp: "Domnul l-a strigat de trei ori (când Samuel a alergat la Eli), iar a patra oară Domnul a venit, S-a înfățișat și l-a strigat: «Samuele, Samuele!»"
+    },
+    {
+        id: "3_2", chapter: 3,
+        q: "Ce cuvinte l-a învățat Eli pe Samuel să spună când va fi strigat din nou?",
+        options: ["«Vorbește, Doamne, căci robul Tău ascultă.»", "«Iată-mă, Doamne, trimite-mă!»", "«Ascultă, Doamne, glasul robului Tău.»", "«Fie voia Ta, Doamne, în casa Ta.»"],
+        correct: 0,
+        ref: "1 Samuel 3:9",
+        exp: "Eli a înțeles că Domnul îl cheamă pe copil și i-a spus să răspundă: «Vorbește, Doamne, căci robul Tău ascultă.»"
+    },
+    // Capitolul 4
+    {
+        id: "4_1", chapter: 4,
+        q: "Câți ani avea Eli când a murit căzând de pe scaun la vestea luării chivotului lui Dumnezeu?",
+        options: ["98 de ani", "90 de ani", "85 de ani", "102 ani"],
+        correct: 0,
+        ref: "1 Samuel 4:15",
+        exp: "Eli era în vârstă de nouăzeci și opt de ani și ochii îi înțepeniseră, așa că nu mai putea să vadă."
+    },
+    {
+        id: "4_2", chapter: 4,
+        q: "Ce nume i-a pus soția lui Fineas copilului ei născut chiar înainte să moară și ce înseamnă acest nume?",
+        options: ["I-Cabod – «S-a dus slava din Israel»", "Lo-Ami – «Nu este poporul Meu»", "Maher-Șalal-Haș-Baz – «Grăbește prada»", "Mefiboșet – «Cel ce împrăștie rușinea»"],
+        correct: 0,
+        ref: "1 Samuel 4:21",
+        exp: "Ea a pus copilului numele I-Cabod, zicând: «S-a dus slava din Israel!», pentru că fusese luat chivotul lui Dumnezeu."
+    },
+    // Capitolul 5
+    {
+        id: "5_1", chapter: 5,
+        q: "În ce cetate filisteană și în casa cărui zeu au dus filistenii chivotul lui Dumnezeu după capturare?",
+        options: ["În Asdod, în casa lui Dagon", "În Gat, în casa lui Baal-Zebub", "În Ecron, în casa Astarteei", "În Gaza, în templul lui Chemoș"],
+        correct: 0,
+        ref: "1 Samuel 5:1-2",
+        exp: "Filistenii au luat chivotul lui Dumnezeu, l-au dus din Eben-Ezer la Asdod și l-au așezat lângă Dagon."
+    },
+    {
+        id: "5_2", chapter: 5,
+        q: "Ce s-a întâmplat cu idolul Dagon a doua zi dimineață, după ce filistenii îl ridicaseră la loc?",
+        options: ["Căzuse cu fața la pământ, iar capul și amândouă palmele mâinilor îi erau tăiate pe prag", "S-a topit complet în fața chivotului", "A ars în flăcări împreună cu templul", "S-a prăbușit peste preoții lui Dagon"],
+        correct: 0,
+        ref: "1 Samuel 5:4",
+        exp: "Capul lui Dagon și amândouă palmele mâinilor îi erau tăiate pe prag, și nu-i mai rămăsese decât trunchiul."
+    },
+    // Capitolul 6
+    {
+        id: "6_1", chapter: 6,
+        q: "Cât timp a stat chivotul Domnului în țara filistenilor?",
+        options: ["Șapte luni", "Trei luni", "Un an și patru luni", "Zece luni"],
+        correct: 0,
+        ref: "1 Samuel 6:1",
+        exp: "Chivotul Domnului a fost în țara filistenilor șapte luni."
+    },
+    {
+        id: "6_2", chapter: 6,
+        q: "Ce dar pentru vină au trimis filistenii împreună cu chivotul, după numărul domnitorilor lor?",
+        options: ["5 umflături de aur și 5 șoareci de aur", "7 viței de aur și 7 berbeci", "5 sfeșnice de aur și 5 coroane", "12 pietre scumpe și 5 talanți de aur"],
+        correct: 0,
+        ref: "1 Samuel 6:4",
+        exp: "Au făcut cinci umflături de aur și cinci șoareci de aur, după numărul celor cinci domnitori ai filistenilor."
+    },
+    // Capitolul 7
+    {
+        id: "7_1", chapter: 7,
+        q: "Câți ani a stat chivotul Domnului la Chiriat-Iearim, în casa lui Abinadab?",
+        options: ["20 de ani", "7 ani", "40 de ani", "12 ani"],
+        correct: 0,
+        ref: "1 Samuel 7:2",
+        exp: "Trecuse multă vreme, douăzeci de ani, de când fusese așezat chivotul la Chiriat-Iearim."
+    },
+    {
+        id: "7_2", chapter: 7,
+        q: "Ce piatră a așezat Samuel între Mițpa și Șen ca semn al ajutorului primit de la Dumnezeu?",
+        options: ["Eben-Ezer («Până aici Domnul ne-a ajutat»)", "Galed («Movila mărturiei»)", "Betel («Casa lui Dumnezeu»)", "Ghilgal («Prăvălire»)"],
+        correct: 0,
+        ref: "1 Samuel 7:12",
+        exp: "Samuel a luat o piatră, a pus-o între Mițpa și Șen și i-a pus numele Eben-Ezer, zicând: «Până aici Domnul ne-a ajutat.»"
+    },
+    // Capitolul 8
+    {
+        id: "8_1", chapter: 8,
+        q: "Cum se numeau cei doi fii ai lui Samuel pe care i-a pus judecători la Beer-Șeba?",
+        options: ["Ioel și Abia", "Hofni și Fineas", "Eleazar și Abinadab", "Ionatan și Iș-Boșet"],
+        correct: 0,
+        ref: "1 Samuel 8:2",
+        exp: "Întâiul său născut se numea Ioel, iar al doilea Abia; ei erau judecători la Beer-Șeba, dar luau mită."
+    },
+    {
+        id: "8_2", chapter: 8,
+        q: "A câta parte din semănături și din vii a spus Samuel că o va lua împăratul pentru dregătorii săi?",
+        options: ["A zecea parte (zeciuiala)", "A cincea parte", "A treia parte", "Jumătate"],
+        correct: 0,
+        ref: "1 Samuel 8:15",
+        exp: "El va lua zeciuială din rodul semințelor și al viilor voastre și o va da famenilor și slujitorilor lui."
+    },
+    // Capitolul 9
+    {
+        id: "9_1", chapter: 9,
+        q: "Ce căuta Saul, fiul lui Chis, atunci când l-a întâlnit prima dată pe Samuel?",
+        options: ["Măgărițele tatălui său care se rătăciseră", "Oile tatălui său în pustia Zif", "O tabără a filistenilor", "Un drum spre Ierusalim"],
+        correct: 0,
+        ref: "1 Samuel 9:3",
+        exp: "Măgărițele lui Chis, tatăl lui Saul, se rătăciseră, iar Chis l-a trimis pe Saul cu o slugă să le caute."
+    },
+    {
+        id: "9_2", chapter: 9,
+        q: "Ce bucată specială din jertfă a pus bucătarul înaintea lui Saul la porunca lui Samuel?",
+        options: ["Spata (cu ce era pe ea)", "Pieptul legănat", "Capul și grăsimea", "Coapsa dreaptă"],
+        correct: 0,
+        ref: "1 Samuel 9:24",
+        exp: "Bucătarul a adus spata și ce era pe ea și a pus-o înaintea lui Saul, fiind partea păstrată special pentru el."
+    },
+    // Capitolul 10
+    {
+        id: "10_1", chapter: 10,
+        q: "Ce a turnat Samuel pe capul lui Saul când l-a uns domn peste moștenirea Domnului?",
+        options: ["O sticluță cu untdelemn", "Un corn cu untdelemn sfințit", "Apă din fântâna de la Silo", "Vin și untdelemn"],
+        correct: 0,
+        ref: "1 Samuel 10:1",
+        exp: "Samuel a luat o sticluță cu untdelemn și a turnat-o pe capul lui Saul, apoi l-a sărutat."
+    },
+    {
+        id: "10_2", chapter: 10,
+        q: "Unde s-a ascuns Saul când a fost ales împărat prin sorți la Mițpa?",
+        options: ["Între calabalâcuri (bagaje)", "Într-o peșteră din apropiere", "În cortul lui Samuel", "După zidul cetății"],
+        correct: 0,
+        ref: "1 Samuel 10:22",
+        exp: "Domnul a răspuns: «Iată că este ascuns între calabalâcuri.»"
+    },
+    // Capitolul 11
+    {
+        id: "11_1", chapter: 11,
+        q: "Ce condiție umilitoare le-a pus Nahaș, Amonitul, locuitorilor din Iabesul Galaadului pentru a face legământ cu ei?",
+        options: ["Să le scoată la toți ochiul drept", "Să le taie degetele mari de la mâini", "Să le dea toți întâii născuți", "Să dărâme zidurile cetății cu mâinile lor"],
+        correct: 0,
+        ref: "1 Samuel 11:2",
+        exp: "Nahaș a zis: «Voi face legământ cu voi dacă mă lăsați să vă scot la toți ochiul drept și să arunc astfel o ocară asupra întregului Israel.»"
+    },
+    {
+        id: "11_2", chapter: 11,
+        q: "Câți oameni a numărat Saul la Bezec înainte de a-i elibera pe cei din Iabesul Galaadului?",
+        options: ["300.000 din Israel și 30.000 din Iuda", "100.000 din Israel și 10.000 din Iuda", "200.000 din Israel și 50.000 din Beniamin", "40.000 din tot Israelul"],
+        correct: 0,
+        ref: "1 Samuel 11:8",
+        exp: "Saul le-a făcut numărătoarea la Bezec: erau trei sute de mii din Israel și treizeci de mii din Iuda."
+    },
+    // Capitolul 12
+    {
+        id: "12_1", chapter: 12,
+        q: "Ce semn minunat a cerut Samuel de la Domnul în ziua secerișului grâului, pentru ca poporul să-și vadă răutatea?",
+        options: ["Tunet și ploaie", "Foc din cer peste altar", "O eclipsă de soare", "Cutremur de pământ"],
+        correct: 0,
+        ref: "1 Samuel 12:17",
+        exp: "Samuel a strigat către Domnul, și Domnul a trimis chiar în ziua aceea tunet și ploaie, deși era vremea secerișului grâului."
+    },
+    {
+        id: "12_2", chapter: 12,
+        q: "Ce a numit Samuel «un păcat împotriva Domnului» în discursul său de despărțire de la Ghilgal?",
+        options: ["Să înceteze să se roage pentru popor", "Să le ceară un dar de argint", "Să mai judece în Israel", "Să meargă la casa lui din Rama"],
+        correct: 0,
+        ref: "1 Samuel 12:23",
+        exp: "«Departe iarăși de mine să păcătuiesc împotriva Domnului, încetând să mă rog pentru voi!»"
+    },
+    // Capitolul 13
+    {
+        id: "13_1", chapter: 13,
+        q: "Câte zile l-a așteptat Saul pe Samuel la Ghilgal înainte să aducă singur arderea de tot?",
+        options: ["Șapte zile", "Trei zile", "Zece zile", "Patruzeci de zile"],
+        correct: 0,
+        ref: "1 Samuel 13:8",
+        exp: "A așteptat șapte zile, după timpul hotărât de Samuel, dar pentru că Samuel nu venea, Saul a adus arderea de tot."
+    },
+    {
+        id: "13_2", chapter: 13,
+        q: "Cine erau singurii din tabăra lui Israel care aveau sabie și suliță în ziua bătăliei de la Micmaș?",
+        options: ["Numai Saul și fiul său Ionatan", "Saul, Ionatan și Abner", "Doar cei 600 de viteji ai lui Saul", "Preoții și căpeteniile semințiilor"],
+        correct: 0,
+        ref: "1 Samuel 13:22",
+        exp: "În ziua bătăliei nu se afla nici sabie, nici suliță în mâinile întregului popor; nu aveau decât Saul și fiul său Ionatan, deoarece nu era niciun fierar în Israel."
+    },
+    // Capitolul 14
+    {
+        id: "14_1", chapter: 14,
+        q: "Cum se numeau cele două stânci ascuțite printre care a trecut Ionatan spre straja filistenilor?",
+        options: ["Boțeț și Sene", "Boaz și Iachin", "Ebal și Garizim", "Horeb și Sinai"],
+        correct: 0,
+        ref: "1 Samuel 14:4",
+        exp: "Una se numea Boțeț, iar cealaltă Sene; una era spre miazănoapte, în fața Micmașului, și cealaltă spre miazăzi, în fața Ghebei."
+    },
+    {
+        id: "14_2", chapter: 14,
+        q: "Ce a gustat Ionatan în pădure cu vârful toiagului, fără să știe de jurământul tatălui său Saul?",
+        options: ["Puțină miere dintr-un fagure", "Apă dintr-un izvor", "Struguri sălbatici", "Pâine nedospită"],
+        correct: 0,
+        ref: "1 Samuel 14:27",
+        exp: "Ionatan a întins vârful toiagului pe care-l avea în mână, l-a vârât într-un fagure de miere și a dus mâna la gură."
+    },
+    // Capitolul 15
+    {
+        id: "15_1", chapter: 15,
+        q: "Pe cine a cruțat Saul dintre amaleciți, încălcând porunca Domnului de a nimici totul cu desăvârșire?",
+        options: ["Pe împăratul Agag și cele mai bune oi și boi", "Pe femeile și copiii amaleciților", "Pe preoții lui Amalec", "Pe căpeteniile oștirii amalecite"],
+        correct: 0,
+        ref: "1 Samuel 15:9",
+        exp: "Saul și poporul au cruțat pe Agag și cele mai bune oi, cei mai buni boi, cele mai bune vite grase și mieii grași."
+    },
+    {
+        id: "15_2", chapter: 15,
+        q: "Cu ce a comparat Samuel neascultarea și împotrivirea lui Saul?",
+        options: ["Neascultarea este tot atât de vinovată ca ghicirea, și împotrivirea nu este mai puțin vinovată decât închinarea la idoli", "Ca furtul din lucrurile sfinte și minciuna", "Ca vărsarea de sânge nevinovat", "Ca părăsirea taberei în fața vrăjmașului"],
+        correct: 0,
+        ref: "1 Samuel 15:23",
+        exp: "«Căci neascultarea este tot atât de vinovată ca ghicirea, și împotrivirea nu este mai puțin vinovată decât închinarea la idoli și terafimi.»"
+    },
+    // Capitolul 16
+    {
+        id: "16_1", chapter: 16,
+        q: "Al câtelea fiu al lui Isai din Betleem a fost David, cel uns de Samuel?",
+        options: ["Al optulea (cel mai mic)", "Al șaptelea", "Al șaselea", "Al cincilea"],
+        correct: 0,
+        ref: "1 Samuel 16:10-11",
+        exp: "Isai a trecut pe cei șapte fii ai săi pe dinaintea lui Samuel, iar al optulea, cel mai mic, era David, care păștea oile."
+    },
+    {
+        id: "16_2", chapter: 16,
+        q: "Ce instrument folosea David pentru a-l liniști pe Saul când era chinuit de duhul cel rău?",
+        options: ["Harfa", "Flautul", "Trâmbița", "Tamburina"],
+        correct: 0,
+        ref: "1 Samuel 16:23",
+        exp: "Când duhul de la Dumnezeu venea peste Saul, David lua harfa și cânta cu mâna lui; Saul răsufla atunci mai ușor."
+    },
+    // Capitolul 17
+    {
+        id: "17_1", chapter: 17,
+        q: "Ce înălțime avea uriașul Goliat din Gat?",
+        options: ["Șase coți și o palmă", "Cinci coți și două palme", "Șapte coți", "Șase coți și jumătate"],
+        correct: 0,
+        ref: "1 Samuel 17:4",
+        exp: "Din tabăra filistenilor a ieșit un om care se numea Goliat, din Gat, și avea o înălțime de șase coți și o palmă."
+    },
+    {
+        id: "17_2", chapter: 17,
+        q: "Câte pietre netede și-a ales David din pârâu înainte de a-l înfrunta pe Goliat?",
+        options: ["Cinci pietre netede", "Trei pietre netede", "Șapte pietre albe", "O singură piatră mare"],
+        correct: 0,
+        ref: "1 Samuel 17:40",
+        exp: "Și-a ales din pârâu cinci pietre netede, le-a pus în traista lui de păstor și a înaintat spre filistean cu praștia în mână."
+    },
+    // Capitolul 18
+    {
+        id: "18_1", chapter: 18,
+        q: "Ce daruri i-a oferit Ionatan lui David când a încheiat legământ cu el din dragoste?",
+        options: ["Mantaua, hainele, sabia, arcul și cingătoarea lui", "Calul său, scutul și un inel de aur", "Un cort, o harfă și 100 de sicli de argint", "Coroana de prinț și sulița lui"],
+        correct: 0,
+        ref: "1 Samuel 18:4",
+        exp: "Ionatan a scos mantaua pe care o purta și a dat-o lui David; și i-a dat hainele sale, chiar sabia, arcul și cingătoarea lui."
+    },
+    {
+        id: "18_2", chapter: 18,
+        q: "Câte prepuțuri de filisteni a adus David lui Saul ca dar de nuntă pentru Mical (dublu față de cât ceruse Saul)?",
+        options: ["200 de prepuțuri", "100 de prepuțuri", "500 de prepuțuri", "300 de prepuțuri"],
+        correct: 0,
+        ref: "1 Samuel 18:27",
+        exp: "Saul ceruse o sută, dar David a ucis două sute de filisteni și le-a adus prepuțurile în număr deplin împăratului."
+    },
+    // Capitolul 19
+    {
+        id: "19_1", chapter: 19,
+        q: "Cum l-a ajutat Mical pe David să scape din casa lor când Saul a trimis oameni să-l ucidă?",
+        options: ["L-a coborât pe fereastră și a pus în pat un terafim cu o împletitură de păr de capră", "L-a ascuns într-un cufăr cu haine", "L-a deghizat în slujitor al lui Samuel", "L-a ascuns în fântâna din curte"],
+        correct: 0,
+        ref: "1 Samuel 19:12-13",
+        exp: "Mical a coborât pe David pe fereastră, apoi a luat un terafim, l-a pus în pat și i-a pus la căpătâi o împletitură de păr de capră."
+    },
+    {
+        id: "19_2", chapter: 19,
+        q: "Ce s-a întâmplat cu Saul când a mers el însuși la Naiot, lângă Rama, să-l prindă pe David?",
+        options: ["Duhul lui Dumnezeu a venit peste el, a prorocit și a stat dezbrăcat toată ziua și noaptea", "A orbit temporar până s-a întors la Ghibea", "A adormit un somn adânc trimis de Domnul", "S-a pocăit și l-a îmbrățișat pe David"],
+        correct: 0,
+        ref: "1 Samuel 19:23-24",
+        exp: "Duhul lui Dumnezeu a venit și peste Saul; el a mers prorocind până la Naiot, și-a dezbrăcat hainele și a prorocit înaintea lui Samuel."
+    },
+    // Capitolul 20
+    {
+        id: "20_1", chapter: 20,
+        q: "Ce semn secret au stabilit Ionatan și David lângă piatra Ezel pentru a ști dacă Saul vrea să-l ucidă?",
+        options: ["Tragerea a trei săgeți spre o țintă și cuvintele spuse băiatului care le aduna", "Aprinderea unei făclii pe dealul din Ghibea", "Sunetul unui corn de berbec de trei ori", "Așezarea unei pietre albe peste piatra Ezel"],
+        correct: 0,
+        ref: "1 Samuel 20:19-22",
+        exp: "Ionatan a tras trei săgeți și i-a strigat copilului: «Iată că săgeata este dincolo de tine!», semn că David trebuia să fugă."
+    },
+    {
+        id: "20_2", chapter: 20,
+        q: "Ce a făcut Saul la masă, de Lună Nouă, când Ionatan i-a luat apărarea lui David?",
+        options: ["A aruncat cu sulița spre Ionatan ca să-l lovească", "A răsturnat masa și a rupt hainele lui Ionatan", "L-a aruncat pe Ionatan în temniță", "A părăsit sala ospățului fără un cuvânt"],
+        correct: 0,
+        ref: "1 Samuel 20:33",
+        exp: "Saul a îndreptat sulița spre el ca să-l lovească. Ionatan a înțeles atunci că tatăl său hotărâse să omoare pe David."
+    },
+    // Capitolul 21
+    {
+        id: "21_1", chapter: 21,
+        q: "Ce pâine i-a dat preotul Ahimelec lui David la Nob, pentru că nu avea pâine obișnuită?",
+        options: ["Pâinea pentru punerea înaintea Domnului (pâinea sfințită)", "Turte de orz coapte pe spuză", "Pâine de la masa lui Saul", "Azime de la sărbătoarea Paștelor"],
+        correct: 0,
+        ref: "1 Samuel 21:6",
+        exp: "Preotul i-a dat pâine sfințită, căci nu era acolo altă pâine decât pâinea pentru punerea înaintea Domnului."
+    },
+    {
+        id: "21_2", chapter: 21,
+        q: "Cum a scăpat David de împăratul Achiș din Gat când slujitorii acestuia l-au recunoscut?",
+        options: ["S-a prefăcut nebun, zgâriind ușile porții și lăsând să-i curgă balele pe barbă", "A fugit noaptea peste zidul cetății", "I-a oferit lui Achiș sabia lui Goliat ca dar", "S-a ascuns în templul lui Dagon"],
+        correct: 0,
+        ref: "1 Samuel 21:13",
+        exp: "David și-a schimbat purtarea înaintea lor, a făcut pe nebunul, făcea zgârieturi pe ușile porții și lăsa să-i curgă balele pe barbă."
+    },
+    // Capitolul 22
+    {
+        id: "22_1", chapter: 22,
+        q: "Câți bărbați s-au strâns la David în peștera Adulam?",
+        options: ["Aproape 400 de oameni", "600 de oameni", "150 de oameni", "1.000 de oameni"],
+        correct: 0,
+        ref: "1 Samuel 22:2",
+        exp: "Toți cei ce se aflau în nevoie, care aveau datorii sau erau nemulțumiți s-au strâns la el; erau aproape patru sute de oameni."
+    },
+    {
+        id: "22_2", chapter: 22,
+        q: "Cine a executat porunca lui Saul de a ucide cei 85 de preoți ai Domnului la Nob, după ce slujitorii lui Saul au refuzat?",
+        options: ["Doeg, Edomitul", "Abner, fiul lui Ner", "Șimei, fiul lui Ghera", "Ișbi-Benob, filisteanul"],
+        correct: 0,
+        ref: "1 Samuel 22:18",
+        exp: "Doeg, Edomitul, s-a întors, s-a aruncat asupra preoților și a ucis în ziua aceea optzeci și cinci de oameni care purtau efodul de in."
+    },
+    // Capitolul 23
+    {
+        id: "23_1", chapter: 23,
+        q: "Ce cetate a salvat David de filistenii care jefuiau ariile, dar ai cărei locuitori voiau să-l predea lui Saul?",
+        options: ["Cheila", "Țiclag", "Maon", "En-Ghedi"],
+        correct: 0,
+        ref: "1 Samuel 23:1-12",
+        exp: "David i-a bătut pe filisteni și a izbăvit pe locuitorii din Cheila, dar Domnul l-a avertizat că cei din Cheila îl vor da în mâna lui Saul."
+    },
+    {
+        id: "23_2", chapter: 23,
+        q: "Ce veste urgentă l-a făcut pe Saul să oprească urmărirea lui David în pustia Maon?",
+        options: ["Că filistenii au năvălit în țară", "Că Samuel a murit la Rama", "Că Ionatan a fost rănit", "Că amoniții au asediat Ghibea"],
+        correct: 0,
+        ref: "1 Samuel 23:27",
+        exp: "Un sol a venit și i-a spus lui Saul: «Grăbește-te și vino, căci filistenii au năvălit în țară.» Locul acela s-a numit Sela-Hamahlecot."
+    },
+    // Capitolul 24
+    {
+        id: "24_1", chapter: 24,
+        q: "Ce a tăiat David pe furiș în peștera din En-Ghedi când Saul a intrat acolo să-și acopere picioarele?",
+        options: ["Colțul hainei lui Saul", "O șuviță din părul lui Saul", "Cureaua sabiei lui Saul", "Marginea cortului regal"],
+        correct: 0,
+        ref: "1 Samuel 24:4",
+        exp: "David s-a sculat și a tăiat încetișor colțul hainei lui Saul, după care l-a mustrat inima pentru acest gest."
+    },
+    {
+        id: "24_2", chapter: 24,
+        q: "Ce cuvinte a spus Saul plângând când a văzut că David i-a cruțat viața la En-Ghedi?",
+        options: ["«Tu ești mai bun decât mine; căci tu mi-ai făcut bine, iar eu ți-am făcut rău.»", "«Întoarce-te cu mine la Ghibea și vei domni alături de mine.»", "«Domnul să judece între casa mea și casa lui Isai.»", "«Iartă-mă, fiul meu David, căci am păcătuit de moarte.»"],
+        correct: 0,
+        ref: "1 Samuel 24:17",
+        exp: "Saul a ridicat glasul și a plâns, zicând lui David: «Tu ești mai bun decât mine; căci tu mi-ai făcut bine, iar eu ți-am făcut rău.»"
+    },
+    // Capitolul 25
+    {
+        id: "25_1", chapter: 25,
+        q: "Cum se numeau omul bogat și morocănos din Maon (cu turme la Carmel) și soția lui înțeleaptă?",
+        options: ["Nabal și Abigail", "Laban și Rahela", "Chis și Rițpa", "Barzilai și Maaca"],
+        correct: 0,
+        ref: "1 Samuel 25:2-3",
+        exp: "Omul se numea Nabal (care înseamnă «nebun»), iar nevasta lui se numea Abigail, o femeie cu judecată și frumoasă la chip."
+    },
+    {
+        id: "25_2", chapter: 25,
+        q: "Ce s-a întâmplat cu Nabal dimineața, când Abigail i-a spus cum l-a oprit pe David să-i ucidă pe toți ai casei?",
+        options: ["Inima i s-a încremenit și s-a făcut ca o piatră, iar după zece zile Domnul l-a lovit și a murit", "A fugit în pustie de frica lui David", "A trimis daruri duble lui David", "S-a aruncat în sabie"],
+        correct: 0,
+        ref: "1 Samuel 25:37-38",
+        exp: "Inima lui Nabal a primit o lovitură de moarte și s-a făcut ca o piatră. Cam după zece zile, Domnul a lovit pe Nabal, și a murit."
+    },
+    // Capitolul 26
+    {
+        id: "26_1", chapter: 26,
+        q: "Cine l-a însoțit pe David noaptea în tabăra lui Saul la dealul Hachila și ce obiecte au luat de la căpătâiul lui Saul?",
+        options: ["Abișai; au luat sulița și ulciorul cu apă", "Ioab; au luat sabia și coroana", "Asael; au luat scutul și mantaua", "Ionatan; au luat arcul și tolba cu săgeți"],
+        correct: 0,
+        ref: "1 Samuel 26:6-12",
+        exp: "David și Abișai au mers noaptea în tabără; toată oștirea dormea un somn adânc de la Domnul, iar ei au luat sulița și ulciorul cu apă de la căpătâiul lui Saul."
+    },
+    {
+        id: "26_2", chapter: 26,
+        q: "Pe cine a mustrat David de pe vârful muntelui pentru că nu l-a păzit bine pe împăratul Saul?",
+        options: ["Pe Abner, căpetenia oștirii lui Saul", "Pe Doeg, Edomitul", "Pe Ionatan, fiul lui Saul", "Pe căpetenia gărzii regale"],
+        correct: 0,
+        ref: "1 Samuel 26:14-15",
+        exp: "David a strigat către popor și către Abner, fiul lui Ner: «Nu ești tu bărbat?... Pentru ce dar n-ai păzit pe domnul tău, împăratul?»"
+    },
+    // Capitolul 27
+    {
+        id: "27_1", chapter: 27,
+        q: "Ce cetate i-a dăruit Achiș, împăratul Gatului, lui David ca să locuiască în ea cu oamenii lui?",
+        options: ["Țiclag", "Ecron", "Asdod", "Gaza"],
+        correct: 0,
+        ref: "1 Samuel 27:6",
+        exp: "În ziua aceea, Achiș i-a dat Țiclagul. De aceea Țiclagul a fost al împăraților lui Iuda până în ziua de azi."
+    },
+    {
+        id: "27_2", chapter: 27,
+        q: "Cât timp a locuit David în țara filistenilor?",
+        options: ["Un an și patru luni", "Șapte ani și șase luni", "Șase luni", "Doi ani"],
+        correct: 0,
+        ref: "1 Samuel 27:7",
+        exp: "Vremea cât a locuit David în țara filistenilor a fost de un an și patru luni."
+    },
+    // Capitolul 28
+    {
+        id: "28_1", chapter: 28,
+        q: "Unde s-a dus Saul deghizat noaptea ca să întrebe o femeie care chema morții?",
+        options: ["La En-Dor", "La Ghilboa", "La Sunem", "La Afec"],
+        correct: 0,
+        ref: "1 Samuel 28:7",
+        exp: "Slujitorii i-au spus lui Saul: «Iată, în En-Dor este o femeie care cheamă morții.»"
+    },
+    {
+        id: "28_2", chapter: 28,
+        q: "Ce veste i-a dat duhul lui Samuel lui Saul în En-Dor cu privire la ziua următoare?",
+        options: ["Că Israel va fi dat în mâinile filistenilor, iar mâine Saul și fiii lui vor fi cu el (vor muri)", "Că Saul va birui dacă se va pocăi în acea noapte", "Că David va veni să-l salveze pe muntele Ghilboa", "Că Domnul îi va mai da șapte ani de domnie"],
+        correct: 0,
+        ref: "1 Samuel 28:19",
+        exp: "Samuel i-a spus: «Domnul va da chiar pe Israel împreună cu tine în mâinile filistenilor. Mâine, tu și fiii tăi veți fi împreună cu mine.»"
+    },
+    // Capitolul 29
+    {
+        id: "29_1", chapter: 29,
+        q: "De ce au cerut domnitorii filistenilor ca David și oamenii lui să nu meargă cu ei la război împotriva lui Israel?",
+        options: ["Se temeau că în timpul luptei David se va întoarce împotriva lor ca să se împace cu Saul", "Nu aveau destulă hrană pentru cei 600 de oameni ai lui David", "Achiș primise o vedenie să-l lase pe David la Țiclag", "David era bolnav la Afec"],
+        correct: 0,
+        ref: "1 Samuel 29:4",
+        exp: "Domnitorii filistenilor au zis: «Să nu se coboare cu noi la luptă, ca să nu ne fie vrăjmaș în timpul luptei. Cu ce s-ar putea împăca omul acesta cu stăpânul său, dacă nu cu capetele oamenilor acestora?»"
+    },
+    {
+        id: "29_2", chapter: 29,
+        q: "În ce loc s-au adunat toate oștile filistenilor înainte ca Achiș să-l trimită pe David înapoi la Țiclag?",
+        options: ["La Afec", "La Izreel", "La Megido", "La Bet-Șan"],
+        correct: 0,
+        ref: "1 Samuel 29:1",
+        exp: "Filistenii și-au strâns toate oștile la Afec, iar Israel tăbărâse lângă izvorul din Izreel."
+    },
+    // Capitolul 30
+    {
+        id: "30_1", chapter: 30,
+        q: "Cine arsese Țiclagul cu foc și luase toate femeile și copiii robi în timp ce David era plecat?",
+        options: ["Amaleciții", "Filistenii", "Amoniții", "Moabiții"],
+        correct: 0,
+        ref: "1 Samuel 30:1",
+        exp: "Amaleciții năvăliseră în partea de miazăzi și în Țiclag, bătuseră Țiclagul și-l arseseră cu foc."
+    },
+    {
+        id: "30_2", chapter: 30,
+        q: "Ce lege a statornicit David în Israel după ce 200 de oameni obosiți au rămas la pârâul Besor, iar 400 au luptat și au recuperat prada?",
+        options: ["Partea celui ce se coboară la luptă să fie la fel cu partea celui ce rămâne la calabalâcuri", "Cei 400 să ia două treimi, iar cei 200 o treime", "Toată prada să fie arsă ca jertfă la Silo", "Cei obosiți să primească doar hrana, fără argint"],
+        correct: 0,
+        ref: "1 Samuel 30:24-25",
+        exp: "«Partea celui ce s-a coborât la luptă să fie la fel cu partea celui ce a rămas la calabalâcuri: să împartă împreună.»"
+    },
+    // Capitolul 31
+    {
+        id: "31_1", chapter: 31,
+        q: "Pe ce munte au murit Saul și cei trei fii ai săi (Ionatan, Abinadab și Malchi-Șua) în lupta cu filistenii?",
+        options: ["Muntele Ghilboa", "Muntele Carmel", "Muntele Tabor", "Muntele Efraim"],
+        correct: 0,
+        ref: "1 Samuel 31:1-6",
+        exp: "Bărbații lui Israel au fugit dinaintea filistenilor și au căzut uciși pe muntele Ghilboa, unde au murit Saul și cei trei fii ai săi."
+    },
+    {
+        id: "31_2", chapter: 31,
+        q: "Cine a mers toată noaptea să ia trupurile lui Saul și ale fiilor lui de pe zidul cetății Bet-Șan și le-a îngropat?",
+        options: ["Toți vitejii din Iabesul Galaadului", "Oamenii lui David din Țiclag", "Abner și oamenii din Ghibea", "Locuitorii din Betleem"],
+        correct: 0,
+        ref: "1 Samuel 31:11-13",
+        exp: "Vitejii din Iabesul Galaadului, amintindu-și cum îi salvase Saul în capitolul 11, au mers toată noaptea, au luat trupurile de pe zidul Bet-Șanului și le-au îngropat sub tamariscul din Iabes."
+    }
+];
+
+let currentQuiz = [];
+let currentIndex = 0;
+let sessionCorrect = 0;
+let answeredCurrent = false;
+
+// Progres salvat în localStorage: { "1_1": true, "1_2": false ... }
+let userProgress = JSON.parse(localStorage.getItem('samuel1_progress')) || {};
+
+function initDropdown() {
+    const select = document.getElementById('chapter-select');
+    for (let i = 1; i <= 31; i++) {
+        const opt = document.createElement('option');
+        opt.value = i.toString();
+        opt.textContent = `Capitolul ${i}`;
+        select.appendChild(opt);
+    }
+}
+
+function updateGlobalStats() {
+    const totalQ = questionsDB.length;
+    let knownCount = 0;
+    questionsDB.forEach(q => {
+        if (userProgress[q.id] === true) knownCount++;
+    });
+    const percent = Math.round((knownCount / totalQ) * 100);
+    document.getElementById('global-percent').textContent = `${percent}%`;
+    document.getElementById('global-correct').textContent = `${knownCount} / ${totalQ}`;
+}
+
+function startQuiz() {
+    const mode = document.getElementById('chapter-select').value;
+    
+    if (mode === 'all') {
+        currentQuiz = [...questionsDB];
+    } else if (mode === 'random20') {
+        currentQuiz = [...questionsDB].sort(() => Math.random() - 0.5).slice(0, 20);
+    } else if (mode === 'unanswered') {
+        currentQuiz = questionsDB.filter(q => userProgress[q.id] !== true);
+        if (currentQuiz.length === 0) {
+            alert("Felicitări! Ai răspuns corect la toate întrebările din 1 Samuel! Vom porni un test complet pentru recapitulare.");
+            currentQuiz = [...questionsDB];
+        }
+    } else {
+        const chapNum = parseInt(mode);
+        currentQuiz = questionsDB.filter(q => q.chapter === chapNum);
+    }
+
+    currentIndex = 0;
+    sessionCorrect = 0;
+    document.getElementById('session-score').textContent = "0%";
+    document.getElementById('summary-container').style.display = 'none';
+    document.getElementById('question-container').style.display = 'block';
+    renderQuestion();
+}
+
+function selectAllAndStart() {
+    document.getElementById('chapter-select').value = 'all';
+    startQuiz();
+}
+
+function renderQuestion() {
+    answeredCurrent = false;
+    const q = currentQuiz[currentIndex];
+    
+    document.getElementById('q-chapter').textContent = `1 Samuel • Capitolul ${q.chapter}`;
+    document.getElementById('q-counter').textContent = `Întrebarea ${currentIndex + 1} din ${currentQuiz.length}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('session-tally').textContent = `Corecte în acest test: ${sessionCorrect} din ${currentIndex}`;
+    
+    const progressPct = (currentIndex / currentQuiz.length) * 100;
+    document.getElementById('progress-bar').style.width = `${progressPct}%`;
+
+    const feedbackBox = document.getElementById('feedback-box');
+    feedbackBox.className = 'feedback-box';
+    feedbackBox.style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+
+    const optionsList = document.getElementById('options-list');
+    optionsList.innerHTML = '';
+
+    // Amestecăm opțiunile păstrând evidența răspunsului corect
+    let indexedOptions = q.options.map((text, idx) => ({
+        text: text,
+        isCorrect: idx === q.correct
+    }));
+    indexedOptions.sort(() => Math.random() - 0.5);
+
+    const letters = ['A', 'B', 'C', 'D'];
+    indexedOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${opt.text}</span>`;
+        btn.onclick = () => handleAnswer(btn, opt.isCorrect, indexedOptions);
+        optionsList.appendChild(btn);
+    });
+}
+
+function handleAnswer(selectedBtn, isCorrect, indexedOptions) {
+    if (answeredCurrent) return;
+    answeredCurrent = true;
+
+    const q = currentQuiz[currentIndex];
+    const allBtns = document.querySelectorAll('.option-btn');
+
+    allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (indexedOptions[idx].isCorrect) {
+            btn.classList.add('correct');
+        }
+    });
+
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackExp = document.getElementById('feedback-explanation');
+    const feedbackVerse = document.getElementById('feedback-verse');
+
+    if (isCorrect) {
+        selectedBtn.classList.add('correct');
+        sessionCorrect++;
+        userProgress[q.id] = true;
+        feedbackBox.className = 'feedback-box show correct';
+        feedbackTitle.textContent = "✓ Răspuns corect!";
+    } else {
+        selectedBtn.classList.add('wrong');
+        if (userProgress[q.id] !== true) {
+            userProgress[q.id] = false;
+        }
+        feedbackBox.className = 'feedback-box show wrong';
+        feedbackTitle.textContent = "✕ Răspuns greșit!";
+    }
+
+    localStorage.setItem('samuel1_progress', JSON.stringify(userProgress));
+    updateGlobalStats();
+
+    const currentSessionPct = Math.round((sessionCorrect / (currentIndex + 1)) * 100);
+    document.getElementById('session-score').textContent = `${currentSessionPct}%`;
+    document.getElementById('session-tally').textContent = `Corecte în acest test: ${sessionCorrect} din ${currentIndex + 1}`;
+
+    feedbackExp.textContent = q.exp;
+    feedbackVerse.textContent = `Referință biblică: ${q.ref}`;
+
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = (currentIndex + 1 < currentQuiz.length) ? "Următoarea întrebare ➔" : "Vezi scorul final 🏆";
+}
+
+function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < currentQuiz.length) {
+        renderQuestion();
+    } else {
+        showSummary();
+    }
+}
+
+function showSummary() {
+    document.getElementById('progress-bar').style.width = '100%';
+    document.getElementById('question-container').style.display = 'none';
+    document.getElementById('summary-container').style.display = 'block';
+
+    const pct = Math.round((sessionCorrect / currentQuiz.length) * 100);
+    document.getElementById('summary-percent').textContent = `${pct}%`;
+    document.getElementById('summary-circle').style.background = `conic-gradient(var(--secondary) ${pct}%, var(--border) ${pct}%)`;
+
+    let message = "";
+    if (pct === 100) message = "Excelent! Ai răspuns fără greșeală, ca un adevărat campion la Talantul în Negoț!";
+    else if (pct >= 80) message = "Foarte bine! Stăpânești foarte bine textul din 1 Samuel.";
+    else if (pct >= 50) message = "Bun început! Mai recapitulează capitolele unde ai greșit.";
+    else message = "Mai ai nevoie de lectură atentă din 1 Samuel. Încearcă din nou pe capitole!";
+
+    document.getElementById('summary-text').innerHTML = `Ai răspuns corect la <strong>${sessionCorrect} din ${currentQuiz.length}</strong> întrebări (${pct}%).<br>${message}`;
+
+    renderChapterGrid();
+}
+
+function renderChapterGrid() {
+    const grid = document.getElementById('chapter-grid');
+    grid.innerHTML = '';
+
+    for (let c = 1; c <= 31; c++) {
+        const chapQs = questionsDB.filter(q => q.chapter === c);
+        const solved = chapQs.filter(q => userProgress[q.id] === true).length;
+        const pill = document.createElement('div');
+        pill.className = 'chap-pill' + (solved === chapQs.length ? ' mastered' : '');
+        pill.innerHTML = `<span>Cap. ${c}</span> <strong>${solved}/${chapQs.length}</strong>`;
+        pill.style.cursor = 'pointer';
+        pill.title = `Click pentru a testa Capitolul ${c}`;
+        pill.onclick = () => {
+            document.getElementById('chapter-select').value = c.toString();
+            startQuiz();
+        };
+        grid.appendChild(pill);
+    }
+}
+
+function resetProgress() {
+    if (confirm("Sigur vrei să ștergi tot progresul salvat și să o iei de la 0%?")) {
+        localStorage.removeItem('samuel1_progress');
+        userProgress = {};
+        updateGlobalStats();
+        startQuiz();
+    }
+}
+
+// Inițializare la încărcare
+initDropdown();
+updateGlobalStats();
+startQuiz();
+</script>
+
+</body>
+</html>
