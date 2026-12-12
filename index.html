@@ -18,6 +18,9 @@
             --error: #dc2626;
             --error-bg: #fee2e2;
             --border: #e2e8f0;
+            --easy: #059669;
+            --medium: #d97706;
+            --hard: #dc2626;
         }
 
         * {
@@ -35,29 +38,28 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
         }
 
         header {
             background: linear-gradient(135deg, var(--primary), #172554);
             color: white;
-            padding: 30px 25px;
+            padding: 28px 25px;
             border-radius: 16px;
             text-align: center;
             box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.3);
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
 
         header h1 {
-            font-size: 2rem;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
+            font-size: 1.9rem;
+            margin-bottom: 6px;
         }
 
         header p {
             color: #cbd5e1;
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         .badge {
@@ -66,9 +68,9 @@
             color: white;
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -76,13 +78,13 @@
         .stats-bar {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
+            gap: 14px;
+            margin-bottom: 20px;
         }
 
         .stat-card {
             background: var(--card-bg);
-            padding: 15px 20px;
+            padding: 14px 18px;
             border-radius: 12px;
             border: 1px solid var(--border);
             text-align: center;
@@ -90,16 +92,16 @@
         }
 
         .stat-value {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--primary);
         }
 
         .stat-label {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .controls {
@@ -107,10 +109,65 @@
             padding: 20px;
             border-radius: 12px;
             border: 1px solid var(--border);
-            margin-bottom: 25px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .difficulty-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .diff-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 2px solid var(--border);
+            background: #f8fafc;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .diff-btn:hover {
+            border-color: var(--primary-light);
+        }
+
+        .diff-btn.active[data-diff="toate"] {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .diff-btn.active[data-diff="usor"] {
+            background: var(--easy);
+            border-color: var(--easy);
+            color: white;
+        }
+
+        .diff-btn.active[data-diff="mediu"] {
+            background: var(--medium);
+            border-color: var(--medium);
+            color: white;
+        }
+
+        .diff-btn.active[data-diff="greu"] {
+            background: var(--hard);
+            border-color: var(--hard);
+            color: white;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
             align-items: center;
             justify-content: space-between;
         }
@@ -122,10 +179,10 @@
             align-items: center;
         }
 
-        select, button {
+        select, button.action-btn {
             padding: 10px 16px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             border: 1px solid var(--border);
             cursor: pointer;
             transition: all 0.2s;
@@ -135,7 +192,7 @@
             background-color: white;
             color: var(--text);
             font-weight: 600;
-            min-width: 220px;
+            min-width: 240px;
         }
 
         .btn-primary {
@@ -174,7 +231,7 @@
         .quiz-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 30px;
+            padding: 28px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             margin-bottom: 25px;
@@ -182,9 +239,11 @@
 
         .question-meta {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            gap: 10px;
+            margin-bottom: 16px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
             font-size: 0.9rem;
@@ -192,15 +251,35 @@
             font-weight: 600;
         }
 
+        .tags-left {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
         .chapter-tag {
             background: #eff6ff;
             color: var(--primary);
             padding: 4px 10px;
             border-radius: 6px;
+            font-weight: 700;
         }
 
+        .diff-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .diff-badge.usor { background-color: var(--easy); }
+        .diff-badge.mediu { background-color: var(--medium); }
+        .diff-badge.greu { background-color: var(--hard); }
+
         .question-text {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
             margin-bottom: 22px;
             color: var(--text);
@@ -214,15 +293,16 @@
 
         .option-btn {
             text-align: left;
-            padding: 15px 20px;
+            padding: 14px 18px;
             background: #f8fafc;
             border: 2px solid var(--border);
             border-radius: 10px;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             color: var(--text);
             display: flex;
             align-items: center;
             gap: 12px;
+            cursor: pointer;
             transition: all 0.15s;
         }
 
@@ -309,8 +389,8 @@
             margin-top: 8px;
             font-size: 0.9rem;
             font-weight: 700;
-            background: rgba(255,255,255,0.7);
-            padding: 3px 8px;
+            background: rgba(255,255,255,0.75);
+            padding: 3px 9px;
             border-radius: 4px;
         }
 
@@ -339,7 +419,7 @@
 
         .summary-screen {
             text-align: center;
-            padding: 20px 0;
+            padding: 15px 0;
         }
 
         .score-circle {
@@ -372,9 +452,9 @@
 
         .chapter-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
             gap: 8px;
-            margin-top: 20px;
+            margin-top: 15px;
             text-align: left;
         }
 
@@ -387,6 +467,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            cursor: pointer;
+        }
+
+        .chap-pill:hover {
+            border-color: var(--primary-light);
         }
 
         .chap-pill.mastered {
@@ -401,12 +486,12 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 600px) {
-            .controls {
+        @media (max-width: 650px) {
+            .filter-row {
                 flex-direction: column;
                 align-items: stretch;
             }
-            select, button {
+            select, button.action-btn {
                 width: 100%;
             }
         }
@@ -418,7 +503,7 @@
     <header>
         <div class="badge">Pregătire Concurs • Talantul în Negoț</div>
         <h1>Cartea 1 Samuel (Capitolele 1 – 31)</h1>
-        <p>Teste interactive din toate cele 31 de capitole, cu verificarea răspunsului imediat după fiecare întrebare</p>
+        <p>93 de întrebări pe niveluri de dificultate, cu detalii biblice exacte și verificare imediată</p>
     </header>
 
     <div class="stats-bar">
@@ -427,7 +512,7 @@
             <div class="stat-label">Cunoaștere Totală 1 Samuel</div>
         </div>
         <div class="stat-card">
-            <div class="stat-value" id="global-correct">0 / 62</div>
+            <div class="stat-value" id="global-correct">0 / 93</div>
             <div class="stat-label">Întrebări Știute (Total)</div>
         </div>
         <div class="stat-card">
@@ -437,16 +522,26 @@
     </div>
 
     <div class="controls">
-        <div class="control-group">
-            <label for="chapter-select" style="font-weight: 700;">Alege modul de testare:</label>
-            <select id="chapter-select">
-                <option value="all">Toată cartea 1 Samuel (Cap. 1–31)</option>
-                <option value="random20">Simulare Concurs (20 întrebări aleatorii)</option>
-                <option value="unanswered">Doar întrebările neînvățate / greșite</option>
-            </select>
-            <button class="btn-primary" onclick="startQuiz()">Începe Testul</button>
+        <div class="difficulty-bar">
+            <span style="font-weight: 700; margin-right: 4px;">Dificultate:</span>
+            <button class="diff-btn active" data-diff="toate" onclick="setDifficulty('toate')">Toate nivelurile</button>
+            <button class="diff-btn" data-diff="usor" onclick="setDifficulty('usor')">🟢 Ușor (General)</button>
+            <button class="diff-btn" data-diff="mediu" onclick="setDifficulty('mediu')">🟠 Mediu (Detalii)</button>
+            <button class="diff-btn" data-diff="greu" onclick="setDifficulty('greu')">🔴 Greu (Talantul în Negoț)</button>
         </div>
-        <button class="btn-outline" onclick="resetProgress()">Resetează Progresul</button>
+
+        <div class="filter-row">
+            <div class="control-group">
+                <label for="chapter-select" style="font-weight: 700;">Capitole:</label>
+                <select id="chapter-select" onchange="startQuiz()">
+                    <option value="all">Toată cartea 1 Samuel (Cap. 1–31)</option>
+                    <option value="random20">Simulare Concurs (20 întrebări aleatorii)</option>
+                    <option value="unanswered">Doar întrebările neînvățate / greșite</option>
+                </select>
+                <button class="action-btn btn-primary" onclick="startQuiz()">Pornește Testul</button>
+            </div>
+            <button class="action-btn btn-outline" onclick="resetProgress()">Resetează Progresul</button>
+        </div>
     </div>
 
     <div class="quiz-card" id="quiz-area">
@@ -456,8 +551,11 @@
 
         <div id="question-container">
             <div class="question-meta">
-                <span class="chapter-tag" id="q-chapter">Capitolul 1</span>
-                <span id="q-counter">Întrebarea 1 din 62</span>
+                <div class="tags-left">
+                    <span class="chapter-tag" id="q-chapter">Capitolul 1</span>
+                    <span class="diff-badge usor" id="q-diff-badge">UȘOR</span>
+                </div>
+                <span id="q-counter">Întrebarea 1 din 93</span>
             </div>
 
             <div class="question-text" id="q-text">Se încarcă întrebarea...</div>
@@ -472,7 +570,7 @@
 
             <div class="nav-actions">
                 <span id="session-tally" style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">Corecte în acest test: 0</span>
-                <button class="btn-secondary" id="next-btn" onclick="nextQuestion()" style="display: none;">Următoarea întrebare ➔</button>
+                <button class="action-btn btn-secondary" id="next-btn" onclick="nextQuestion()" style="display: none;">Următoarea întrebare ➔</button>
             </div>
         </div>
 
@@ -482,8 +580,8 @@
                 <span class="score-percent" id="summary-percent">0%</span>
             </div>
             <p id="summary-text" style="font-size: 1.15rem; margin-bottom: 20px;"></p>
-            <button class="btn-primary" onclick="startQuiz()">Reia acest test</button>
-            <button class="btn-secondary" onclick="selectAllAndStart()">Testează toată cartea (Cap. 1–31)</button>
+            <button class="action-btn btn-primary" onclick="startQuiz()">Reia acest test</button>
+            <button class="action-btn btn-secondary" onclick="selectAllAndStart()">Testează toată cartea</button>
 
             <h3 style="margin-top: 30px; text-align: left; font-size: 1.1rem; color: var(--primary);">Progresul tău pe capitole (1 Samuel 1–31):</h3>
             <div class="chapter-grid" id="chapter-grid"></div>
@@ -492,544 +590,1417 @@
 </div>
 
 <script>
-// Baza de date cu întrebări detaliate stil "Talantul în Negoț" pentru TOATE cele 31 de capitole din 1 Samuel
 const questionsDB = [
-    // Capitolul 1
-    {
-        id: "1_1", chapter: 1,
-        q: "Din ce seminție era Elcana, tatăl lui Samuel, și din ce cetate venea el?",
-        options: ["Seminția lui Efraim, din Ramataim-Țofim", "Seminția lui Levi, din Silo", "Seminția lui Beniamin, din Ghibea", "Seminția lui Iuda, din Betleem"],
-        correct: 0,
-        ref: "1 Samuel 1:1",
-        exp: "Elcana era fiul lui Ieroham, efraimit din Ramataim-Țofim, din muntele lui Efraim."
-    },
-    {
-        id: "1_2", chapter: 1,
-        q: "Câți tauri a adus Ana când l-a înțărcat pe Samuel și l-a dus la Casa Domnului din Silo?",
-        options: ["Un taur de trei ani", "Doi tauri grași", "Trei tauri", "Șapte miei și un taur"],
-        correct: 2,
-        ref: "1 Samuel 1:24",
-        exp: "După ce l-a înțărcat, Ana l-a suit cu ea și a luat trei tauri, o efă de făină și un burduf cu vin."
-    },
-    // Capitolul 2
-    {
-        id: "2_1", chapter: 2,
-        q: "Cum se numeau cei doi fii nelegiuiți ai preotului Eli, care nu cunoșteau pe Domnul?",
-        options: ["Hofni și Fineas", "Ioel și Abia", "Nadab și Abihu", "Eleazar și Itamar"],
-        correct: 0,
-        ref: "1 Samuel 2:12",
-        exp: "Fiii lui Eli erau Hofni și Fineas, numiți oameni fără valoare, care necinsteau jertfele Domnului."
-    },
-    {
-        id: "2_2", chapter: 2,
-        q: "Câți copii a mai născut Ana după ce Eli l-a binecuvântat pe Elcana și pe soția lui?",
-        options: ["Trei fii și două fiice", "Doi fii și trei fiice", "Patru fii și o fiică", "Cinci fii"],
-        correct: 0,
-        ref: "1 Samuel 2:21",
-        exp: "Domnul a cercetat pe Ana și ea a mai născut trei fii și două fiice, în timp ce tânărul Samuel creștea înaintea Domnului."
-    },
-    // Capitolul 3
-    {
-        id: "3_1", chapter: 3,
-        q: "De câte ori l-a strigat Domnul pe Samuel în noaptea în care i S-a descoperit la Silo?",
-        options: ["De patru ori", "De trei ori", "De două ori", "De șapte ori"],
-        correct: 0,
-        ref: "1 Samuel 3:4-10",
-        exp: "Domnul l-a strigat de trei ori (când Samuel a alergat la Eli), iar a patra oară Domnul a venit, S-a înfățișat și l-a strigat: «Samuele, Samuele!»"
-    },
-    {
-        id: "3_2", chapter: 3,
-        q: "Ce cuvinte l-a învățat Eli pe Samuel să spună când va fi strigat din nou?",
-        options: ["«Vorbește, Doamne, căci robul Tău ascultă.»", "«Iată-mă, Doamne, trimite-mă!»", "«Ascultă, Doamne, glasul robului Tău.»", "«Fie voia Ta, Doamne, în casa Ta.»"],
-        correct: 0,
-        ref: "1 Samuel 3:9",
-        exp: "Eli a înțeles că Domnul îl cheamă pe copil și i-a spus să răspundă: «Vorbește, Doamne, căci robul Tău ascultă.»"
-    },
-    // Capitolul 4
-    {
-        id: "4_1", chapter: 4,
-        q: "Câți ani avea Eli când a murit căzând de pe scaun la vestea luării chivotului lui Dumnezeu?",
-        options: ["98 de ani", "90 de ani", "85 de ani", "102 ani"],
-        correct: 0,
-        ref: "1 Samuel 4:15",
-        exp: "Eli era în vârstă de nouăzeci și opt de ani și ochii îi înțepeniseră, așa că nu mai putea să vadă."
-    },
-    {
-        id: "4_2", chapter: 4,
-        q: "Ce nume i-a pus soția lui Fineas copilului ei născut chiar înainte să moară și ce înseamnă acest nume?",
-        options: ["I-Cabod – «S-a dus slava din Israel»", "Lo-Ami – «Nu este poporul Meu»", "Maher-Șalal-Haș-Baz – «Grăbește prada»", "Mefiboșet – «Cel ce împrăștie rușinea»"],
-        correct: 0,
-        ref: "1 Samuel 4:21",
-        exp: "Ea a pus copilului numele I-Cabod, zicând: «S-a dus slava din Israel!», pentru că fusese luat chivotul lui Dumnezeu."
-    },
-    // Capitolul 5
-    {
-        id: "5_1", chapter: 5,
-        q: "În ce cetate filisteană și în casa cărui zeu au dus filistenii chivotul lui Dumnezeu după capturare?",
-        options: ["În Asdod, în casa lui Dagon", "În Gat, în casa lui Baal-Zebub", "În Ecron, în casa Astarteei", "În Gaza, în templul lui Chemoș"],
-        correct: 0,
-        ref: "1 Samuel 5:1-2",
-        exp: "Filistenii au luat chivotul lui Dumnezeu, l-au dus din Eben-Ezer la Asdod și l-au așezat lângă Dagon."
-    },
-    {
-        id: "5_2", chapter: 5,
-        q: "Ce s-a întâmplat cu idolul Dagon a doua zi dimineață, după ce filistenii îl ridicaseră la loc?",
-        options: ["Căzuse cu fața la pământ, iar capul și amândouă palmele mâinilor îi erau tăiate pe prag", "S-a topit complet în fața chivotului", "A ars în flăcări împreună cu templul", "S-a prăbușit peste preoții lui Dagon"],
-        correct: 0,
-        ref: "1 Samuel 5:4",
-        exp: "Capul lui Dagon și amândouă palmele mâinilor îi erau tăiate pe prag, și nu-i mai rămăsese decât trunchiul."
-    },
-    // Capitolul 6
-    {
-        id: "6_1", chapter: 6,
-        q: "Cât timp a stat chivotul Domnului în țara filistenilor?",
-        options: ["Șapte luni", "Trei luni", "Un an și patru luni", "Zece luni"],
-        correct: 0,
-        ref: "1 Samuel 6:1",
-        exp: "Chivotul Domnului a fost în țara filistenilor șapte luni."
-    },
-    {
-        id: "6_2", chapter: 6,
-        q: "Ce dar pentru vină au trimis filistenii împreună cu chivotul, după numărul domnitorilor lor?",
-        options: ["5 umflături de aur și 5 șoareci de aur", "7 viței de aur și 7 berbeci", "5 sfeșnice de aur și 5 coroane", "12 pietre scumpe și 5 talanți de aur"],
-        correct: 0,
-        ref: "1 Samuel 6:4",
-        exp: "Au făcut cinci umflături de aur și cinci șoareci de aur, după numărul celor cinci domnitori ai filistenilor."
-    },
-    // Capitolul 7
-    {
-        id: "7_1", chapter: 7,
-        q: "Câți ani a stat chivotul Domnului la Chiriat-Iearim, în casa lui Abinadab?",
-        options: ["20 de ani", "7 ani", "40 de ani", "12 ani"],
-        correct: 0,
-        ref: "1 Samuel 7:2",
-        exp: "Trecuse multă vreme, douăzeci de ani, de când fusese așezat chivotul la Chiriat-Iearim."
-    },
-    {
-        id: "7_2", chapter: 7,
-        q: "Ce piatră a așezat Samuel între Mițpa și Șen ca semn al ajutorului primit de la Dumnezeu?",
-        options: ["Eben-Ezer («Până aici Domnul ne-a ajutat»)", "Galed («Movila mărturiei»)", "Betel («Casa lui Dumnezeu»)", "Ghilgal («Prăvălire»)"],
-        correct: 0,
-        ref: "1 Samuel 7:12",
-        exp: "Samuel a luat o piatră, a pus-o între Mițpa și Șen și i-a pus numele Eben-Ezer, zicând: «Până aici Domnul ne-a ajutat.»"
-    },
-    // Capitolul 8
-    {
-        id: "8_1", chapter: 8,
-        q: "Cum se numeau cei doi fii ai lui Samuel pe care i-a pus judecători la Beer-Șeba?",
-        options: ["Ioel și Abia", "Hofni și Fineas", "Eleazar și Abinadab", "Ionatan și Iș-Boșet"],
-        correct: 0,
-        ref: "1 Samuel 8:2",
-        exp: "Întâiul său născut se numea Ioel, iar al doilea Abia; ei erau judecători la Beer-Șeba, dar luau mită."
-    },
-    {
-        id: "8_2", chapter: 8,
-        q: "A câta parte din semănături și din vii a spus Samuel că o va lua împăratul pentru dregătorii săi?",
-        options: ["A zecea parte (zeciuiala)", "A cincea parte", "A treia parte", "Jumătate"],
-        correct: 0,
-        ref: "1 Samuel 8:15",
-        exp: "El va lua zeciuială din rodul semințelor și al viilor voastre și o va da famenilor și slujitorilor lui."
-    },
-    // Capitolul 9
-    {
-        id: "9_1", chapter: 9,
-        q: "Ce căuta Saul, fiul lui Chis, atunci când l-a întâlnit prima dată pe Samuel?",
-        options: ["Măgărițele tatălui său care se rătăciseră", "Oile tatălui său în pustia Zif", "O tabără a filistenilor", "Un drum spre Ierusalim"],
-        correct: 0,
-        ref: "1 Samuel 9:3",
-        exp: "Măgărițele lui Chis, tatăl lui Saul, se rătăciseră, iar Chis l-a trimis pe Saul cu o slugă să le caute."
-    },
-    {
-        id: "9_2", chapter: 9,
-        q: "Ce bucată specială din jertfă a pus bucătarul înaintea lui Saul la porunca lui Samuel?",
-        options: ["Spata (cu ce era pe ea)", "Pieptul legănat", "Capul și grăsimea", "Coapsa dreaptă"],
-        correct: 0,
-        ref: "1 Samuel 9:24",
-        exp: "Bucătarul a adus spata și ce era pe ea și a pus-o înaintea lui Saul, fiind partea păstrată special pentru el."
-    },
-    // Capitolul 10
-    {
-        id: "10_1", chapter: 10,
-        q: "Ce a turnat Samuel pe capul lui Saul când l-a uns domn peste moștenirea Domnului?",
-        options: ["O sticluță cu untdelemn", "Un corn cu untdelemn sfințit", "Apă din fântâna de la Silo", "Vin și untdelemn"],
-        correct: 0,
-        ref: "1 Samuel 10:1",
-        exp: "Samuel a luat o sticluță cu untdelemn și a turnat-o pe capul lui Saul, apoi l-a sărutat."
-    },
-    {
-        id: "10_2", chapter: 10,
-        q: "Unde s-a ascuns Saul când a fost ales împărat prin sorți la Mițpa?",
-        options: ["Între calabalâcuri (bagaje)", "Într-o peșteră din apropiere", "În cortul lui Samuel", "După zidul cetății"],
-        correct: 0,
-        ref: "1 Samuel 10:22",
-        exp: "Domnul a răspuns: «Iată că este ascuns între calabalâcuri.»"
-    },
-    // Capitolul 11
-    {
-        id: "11_1", chapter: 11,
-        q: "Ce condiție umilitoare le-a pus Nahaș, Amonitul, locuitorilor din Iabesul Galaadului pentru a face legământ cu ei?",
-        options: ["Să le scoată la toți ochiul drept", "Să le taie degetele mari de la mâini", "Să le dea toți întâii născuți", "Să dărâme zidurile cetății cu mâinile lor"],
-        correct: 0,
-        ref: "1 Samuel 11:2",
-        exp: "Nahaș a zis: «Voi face legământ cu voi dacă mă lăsați să vă scot la toți ochiul drept și să arunc astfel o ocară asupra întregului Israel.»"
-    },
-    {
-        id: "11_2", chapter: 11,
-        q: "Câți oameni a numărat Saul la Bezec înainte de a-i elibera pe cei din Iabesul Galaadului?",
-        options: ["300.000 din Israel și 30.000 din Iuda", "100.000 din Israel și 10.000 din Iuda", "200.000 din Israel și 50.000 din Beniamin", "40.000 din tot Israelul"],
-        correct: 0,
-        ref: "1 Samuel 11:8",
-        exp: "Saul le-a făcut numărătoarea la Bezec: erau trei sute de mii din Israel și treizeci de mii din Iuda."
-    },
-    // Capitolul 12
-    {
-        id: "12_1", chapter: 12,
-        q: "Ce semn minunat a cerut Samuel de la Domnul în ziua secerișului grâului, pentru ca poporul să-și vadă răutatea?",
-        options: ["Tunet și ploaie", "Foc din cer peste altar", "O eclipsă de soare", "Cutremur de pământ"],
-        correct: 0,
-        ref: "1 Samuel 12:17",
-        exp: "Samuel a strigat către Domnul, și Domnul a trimis chiar în ziua aceea tunet și ploaie, deși era vremea secerișului grâului."
-    },
-    {
-        id: "12_2", chapter: 12,
-        q: "Ce a numit Samuel «un păcat împotriva Domnului» în discursul său de despărțire de la Ghilgal?",
-        options: ["Să înceteze să se roage pentru popor", "Să le ceară un dar de argint", "Să mai judece în Israel", "Să meargă la casa lui din Rama"],
-        correct: 0,
-        ref: "1 Samuel 12:23",
-        exp: "«Departe iarăși de mine să păcătuiesc împotriva Domnului, încetând să mă rog pentru voi!»"
-    },
-    // Capitolul 13
-    {
-        id: "13_1", chapter: 13,
-        q: "Câte zile l-a așteptat Saul pe Samuel la Ghilgal înainte să aducă singur arderea de tot?",
-        options: ["Șapte zile", "Trei zile", "Zece zile", "Patruzeci de zile"],
-        correct: 0,
-        ref: "1 Samuel 13:8",
-        exp: "A așteptat șapte zile, după timpul hotărât de Samuel, dar pentru că Samuel nu venea, Saul a adus arderea de tot."
-    },
-    {
-        id: "13_2", chapter: 13,
-        q: "Cine erau singurii din tabăra lui Israel care aveau sabie și suliță în ziua bătăliei de la Micmaș?",
-        options: ["Numai Saul și fiul său Ionatan", "Saul, Ionatan și Abner", "Doar cei 600 de viteji ai lui Saul", "Preoții și căpeteniile semințiilor"],
-        correct: 0,
-        ref: "1 Samuel 13:22",
-        exp: "În ziua bătăliei nu se afla nici sabie, nici suliță în mâinile întregului popor; nu aveau decât Saul și fiul său Ionatan, deoarece nu era niciun fierar în Israel."
-    },
-    // Capitolul 14
-    {
-        id: "14_1", chapter: 14,
-        q: "Cum se numeau cele două stânci ascuțite printre care a trecut Ionatan spre straja filistenilor?",
-        options: ["Boțeț și Sene", "Boaz și Iachin", "Ebal și Garizim", "Horeb și Sinai"],
-        correct: 0,
-        ref: "1 Samuel 14:4",
-        exp: "Una se numea Boțeț, iar cealaltă Sene; una era spre miazănoapte, în fața Micmașului, și cealaltă spre miazăzi, în fața Ghebei."
-    },
-    {
-        id: "14_2", chapter: 14,
-        q: "Ce a gustat Ionatan în pădure cu vârful toiagului, fără să știe de jurământul tatălui său Saul?",
-        options: ["Puțină miere dintr-un fagure", "Apă dintr-un izvor", "Struguri sălbatici", "Pâine nedospită"],
-        correct: 0,
-        ref: "1 Samuel 14:27",
-        exp: "Ionatan a întins vârful toiagului pe care-l avea în mână, l-a vârât într-un fagure de miere și a dus mâna la gură."
-    },
-    // Capitolul 15
-    {
-        id: "15_1", chapter: 15,
-        q: "Pe cine a cruțat Saul dintre amaleciți, încălcând porunca Domnului de a nimici totul cu desăvârșire?",
-        options: ["Pe împăratul Agag și cele mai bune oi și boi", "Pe femeile și copiii amaleciților", "Pe preoții lui Amalec", "Pe căpeteniile oștirii amalecite"],
-        correct: 0,
-        ref: "1 Samuel 15:9",
-        exp: "Saul și poporul au cruțat pe Agag și cele mai bune oi, cei mai buni boi, cele mai bune vite grase și mieii grași."
-    },
-    {
-        id: "15_2", chapter: 15,
-        q: "Cu ce a comparat Samuel neascultarea și împotrivirea lui Saul?",
-        options: ["Neascultarea este tot atât de vinovată ca ghicirea, și împotrivirea nu este mai puțin vinovată decât închinarea la idoli", "Ca furtul din lucrurile sfinte și minciuna", "Ca vărsarea de sânge nevinovat", "Ca părăsirea taberei în fața vrăjmașului"],
-        correct: 0,
-        ref: "1 Samuel 15:23",
-        exp: "«Căci neascultarea este tot atât de vinovată ca ghicirea, și împotrivirea nu este mai puțin vinovată decât închinarea la idoli și terafimi.»"
-    },
-    // Capitolul 16
-    {
-        id: "16_1", chapter: 16,
-        q: "Al câtelea fiu al lui Isai din Betleem a fost David, cel uns de Samuel?",
-        options: ["Al optulea (cel mai mic)", "Al șaptelea", "Al șaselea", "Al cincilea"],
-        correct: 0,
-        ref: "1 Samuel 16:10-11",
-        exp: "Isai a trecut pe cei șapte fii ai săi pe dinaintea lui Samuel, iar al optulea, cel mai mic, era David, care păștea oile."
-    },
-    {
-        id: "16_2", chapter: 16,
-        q: "Ce instrument folosea David pentru a-l liniști pe Saul când era chinuit de duhul cel rău?",
-        options: ["Harfa", "Flautul", "Trâmbița", "Tamburina"],
-        correct: 0,
-        ref: "1 Samuel 16:23",
-        exp: "Când duhul de la Dumnezeu venea peste Saul, David lua harfa și cânta cu mâna lui; Saul răsufla atunci mai ușor."
-    },
-    // Capitolul 17
-    {
-        id: "17_1", chapter: 17,
-        q: "Ce înălțime avea uriașul Goliat din Gat?",
-        options: ["Șase coți și o palmă", "Cinci coți și două palme", "Șapte coți", "Șase coți și jumătate"],
-        correct: 0,
-        ref: "1 Samuel 17:4",
-        exp: "Din tabăra filistenilor a ieșit un om care se numea Goliat, din Gat, și avea o înălțime de șase coți și o palmă."
-    },
-    {
-        id: "17_2", chapter: 17,
-        q: "Câte pietre netede și-a ales David din pârâu înainte de a-l înfrunta pe Goliat?",
-        options: ["Cinci pietre netede", "Trei pietre netede", "Șapte pietre albe", "O singură piatră mare"],
-        correct: 0,
-        ref: "1 Samuel 17:40",
-        exp: "Și-a ales din pârâu cinci pietre netede, le-a pus în traista lui de păstor și a înaintat spre filistean cu praștia în mână."
-    },
-    // Capitolul 18
-    {
-        id: "18_1", chapter: 18,
-        q: "Ce daruri i-a oferit Ionatan lui David când a încheiat legământ cu el din dragoste?",
-        options: ["Mantaua, hainele, sabia, arcul și cingătoarea lui", "Calul său, scutul și un inel de aur", "Un cort, o harfă și 100 de sicli de argint", "Coroana de prinț și sulița lui"],
-        correct: 0,
-        ref: "1 Samuel 18:4",
-        exp: "Ionatan a scos mantaua pe care o purta și a dat-o lui David; și i-a dat hainele sale, chiar sabia, arcul și cingătoarea lui."
-    },
-    {
-        id: "18_2", chapter: 18,
-        q: "Câte prepuțuri de filisteni a adus David lui Saul ca dar de nuntă pentru Mical (dublu față de cât ceruse Saul)?",
-        options: ["200 de prepuțuri", "100 de prepuțuri", "500 de prepuțuri", "300 de prepuțuri"],
-        correct: 0,
-        ref: "1 Samuel 18:27",
-        exp: "Saul ceruse o sută, dar David a ucis două sute de filisteni și le-a adus prepuțurile în număr deplin împăratului."
-    },
-    // Capitolul 19
-    {
-        id: "19_1", chapter: 19,
-        q: "Cum l-a ajutat Mical pe David să scape din casa lor când Saul a trimis oameni să-l ucidă?",
-        options: ["L-a coborât pe fereastră și a pus în pat un terafim cu o împletitură de păr de capră", "L-a ascuns într-un cufăr cu haine", "L-a deghizat în slujitor al lui Samuel", "L-a ascuns în fântâna din curte"],
-        correct: 0,
-        ref: "1 Samuel 19:12-13",
-        exp: "Mical a coborât pe David pe fereastră, apoi a luat un terafim, l-a pus în pat și i-a pus la căpătâi o împletitură de păr de capră."
-    },
-    {
-        id: "19_2", chapter: 19,
-        q: "Ce s-a întâmplat cu Saul când a mers el însuși la Naiot, lângă Rama, să-l prindă pe David?",
-        options: ["Duhul lui Dumnezeu a venit peste el, a prorocit și a stat dezbrăcat toată ziua și noaptea", "A orbit temporar până s-a întors la Ghibea", "A adormit un somn adânc trimis de Domnul", "S-a pocăit și l-a îmbrățișat pe David"],
-        correct: 0,
-        ref: "1 Samuel 19:23-24",
-        exp: "Duhul lui Dumnezeu a venit și peste Saul; el a mers prorocind până la Naiot, și-a dezbrăcat hainele și a prorocit înaintea lui Samuel."
-    },
-    // Capitolul 20
-    {
-        id: "20_1", chapter: 20,
-        q: "Ce semn secret au stabilit Ionatan și David lângă piatra Ezel pentru a ști dacă Saul vrea să-l ucidă?",
-        options: ["Tragerea a trei săgeți spre o țintă și cuvintele spuse băiatului care le aduna", "Aprinderea unei făclii pe dealul din Ghibea", "Sunetul unui corn de berbec de trei ori", "Așezarea unei pietre albe peste piatra Ezel"],
-        correct: 0,
-        ref: "1 Samuel 20:19-22",
-        exp: "Ionatan a tras trei săgeți și i-a strigat copilului: «Iată că săgeata este dincolo de tine!», semn că David trebuia să fugă."
-    },
-    {
-        id: "20_2", chapter: 20,
-        q: "Ce a făcut Saul la masă, de Lună Nouă, când Ionatan i-a luat apărarea lui David?",
-        options: ["A aruncat cu sulița spre Ionatan ca să-l lovească", "A răsturnat masa și a rupt hainele lui Ionatan", "L-a aruncat pe Ionatan în temniță", "A părăsit sala ospățului fără un cuvânt"],
-        correct: 0,
-        ref: "1 Samuel 20:33",
-        exp: "Saul a îndreptat sulița spre el ca să-l lovească. Ionatan a înțeles atunci că tatăl său hotărâse să omoare pe David."
-    },
-    // Capitolul 21
-    {
-        id: "21_1", chapter: 21,
-        q: "Ce pâine i-a dat preotul Ahimelec lui David la Nob, pentru că nu avea pâine obișnuită?",
-        options: ["Pâinea pentru punerea înaintea Domnului (pâinea sfințită)", "Turte de orz coapte pe spuză", "Pâine de la masa lui Saul", "Azime de la sărbătoarea Paștelor"],
-        correct: 0,
-        ref: "1 Samuel 21:6",
-        exp: "Preotul i-a dat pâine sfințită, căci nu era acolo altă pâine decât pâinea pentru punerea înaintea Domnului."
-    },
-    {
-        id: "21_2", chapter: 21,
-        q: "Cum a scăpat David de împăratul Achiș din Gat când slujitorii acestuia l-au recunoscut?",
-        options: ["S-a prefăcut nebun, zgâriind ușile porții și lăsând să-i curgă balele pe barbă", "A fugit noaptea peste zidul cetății", "I-a oferit lui Achiș sabia lui Goliat ca dar", "S-a ascuns în templul lui Dagon"],
-        correct: 0,
-        ref: "1 Samuel 21:13",
-        exp: "David și-a schimbat purtarea înaintea lor, a făcut pe nebunul, făcea zgârieturi pe ușile porții și lăsa să-i curgă balele pe barbă."
-    },
-    // Capitolul 22
-    {
-        id: "22_1", chapter: 22,
-        q: "Câți bărbați s-au strâns la David în peștera Adulam?",
-        options: ["Aproape 400 de oameni", "600 de oameni", "150 de oameni", "1.000 de oameni"],
-        correct: 0,
-        ref: "1 Samuel 22:2",
-        exp: "Toți cei ce se aflau în nevoie, care aveau datorii sau erau nemulțumiți s-au strâns la el; erau aproape patru sute de oameni."
-    },
-    {
-        id: "22_2", chapter: 22,
-        q: "Cine a executat porunca lui Saul de a ucide cei 85 de preoți ai Domnului la Nob, după ce slujitorii lui Saul au refuzat?",
-        options: ["Doeg, Edomitul", "Abner, fiul lui Ner", "Șimei, fiul lui Ghera", "Ișbi-Benob, filisteanul"],
-        correct: 0,
-        ref: "1 Samuel 22:18",
-        exp: "Doeg, Edomitul, s-a întors, s-a aruncat asupra preoților și a ucis în ziua aceea optzeci și cinci de oameni care purtau efodul de in."
-    },
-    // Capitolul 23
-    {
-        id: "23_1", chapter: 23,
-        q: "Ce cetate a salvat David de filistenii care jefuiau ariile, dar ai cărei locuitori voiau să-l predea lui Saul?",
-        options: ["Cheila", "Țiclag", "Maon", "En-Ghedi"],
-        correct: 0,
-        ref: "1 Samuel 23:1-12",
-        exp: "David i-a bătut pe filisteni și a izbăvit pe locuitorii din Cheila, dar Domnul l-a avertizat că cei din Cheila îl vor da în mâna lui Saul."
-    },
-    {
-        id: "23_2", chapter: 23,
-        q: "Ce veste urgentă l-a făcut pe Saul să oprească urmărirea lui David în pustia Maon?",
-        options: ["Că filistenii au năvălit în țară", "Că Samuel a murit la Rama", "Că Ionatan a fost rănit", "Că amoniții au asediat Ghibea"],
-        correct: 0,
-        ref: "1 Samuel 23:27",
-        exp: "Un sol a venit și i-a spus lui Saul: «Grăbește-te și vino, căci filistenii au năvălit în țară.» Locul acela s-a numit Sela-Hamahlecot."
-    },
-    // Capitolul 24
-    {
-        id: "24_1", chapter: 24,
-        q: "Ce a tăiat David pe furiș în peștera din En-Ghedi când Saul a intrat acolo să-și acopere picioarele?",
-        options: ["Colțul hainei lui Saul", "O șuviță din părul lui Saul", "Cureaua sabiei lui Saul", "Marginea cortului regal"],
-        correct: 0,
-        ref: "1 Samuel 24:4",
-        exp: "David s-a sculat și a tăiat încetișor colțul hainei lui Saul, după care l-a mustrat inima pentru acest gest."
-    },
-    {
-        id: "24_2", chapter: 24,
-        q: "Ce cuvinte a spus Saul plângând când a văzut că David i-a cruțat viața la En-Ghedi?",
-        options: ["«Tu ești mai bun decât mine; căci tu mi-ai făcut bine, iar eu ți-am făcut rău.»", "«Întoarce-te cu mine la Ghibea și vei domni alături de mine.»", "«Domnul să judece între casa mea și casa lui Isai.»", "«Iartă-mă, fiul meu David, căci am păcătuit de moarte.»"],
-        correct: 0,
-        ref: "1 Samuel 24:17",
-        exp: "Saul a ridicat glasul și a plâns, zicând lui David: «Tu ești mai bun decât mine; căci tu mi-ai făcut bine, iar eu ți-am făcut rău.»"
-    },
-    // Capitolul 25
-    {
-        id: "25_1", chapter: 25,
-        q: "Cum se numeau omul bogat și morocănos din Maon (cu turme la Carmel) și soția lui înțeleaptă?",
-        options: ["Nabal și Abigail", "Laban și Rahela", "Chis și Rițpa", "Barzilai și Maaca"],
-        correct: 0,
-        ref: "1 Samuel 25:2-3",
-        exp: "Omul se numea Nabal (care înseamnă «nebun»), iar nevasta lui se numea Abigail, o femeie cu judecată și frumoasă la chip."
-    },
-    {
-        id: "25_2", chapter: 25,
-        q: "Ce s-a întâmplat cu Nabal dimineața, când Abigail i-a spus cum l-a oprit pe David să-i ucidă pe toți ai casei?",
-        options: ["Inima i s-a încremenit și s-a făcut ca o piatră, iar după zece zile Domnul l-a lovit și a murit", "A fugit în pustie de frica lui David", "A trimis daruri duble lui David", "S-a aruncat în sabie"],
-        correct: 0,
-        ref: "1 Samuel 25:37-38",
-        exp: "Inima lui Nabal a primit o lovitură de moarte și s-a făcut ca o piatră. Cam după zece zile, Domnul a lovit pe Nabal, și a murit."
-    },
-    // Capitolul 26
-    {
-        id: "26_1", chapter: 26,
-        q: "Cine l-a însoțit pe David noaptea în tabăra lui Saul la dealul Hachila și ce obiecte au luat de la căpătâiul lui Saul?",
-        options: ["Abișai; au luat sulița și ulciorul cu apă", "Ioab; au luat sabia și coroana", "Asael; au luat scutul și mantaua", "Ionatan; au luat arcul și tolba cu săgeți"],
-        correct: 0,
-        ref: "1 Samuel 26:6-12",
-        exp: "David și Abișai au mers noaptea în tabără; toată oștirea dormea un somn adânc de la Domnul, iar ei au luat sulița și ulciorul cu apă de la căpătâiul lui Saul."
-    },
-    {
-        id: "26_2", chapter: 26,
-        q: "Pe cine a mustrat David de pe vârful muntelui pentru că nu l-a păzit bine pe împăratul Saul?",
-        options: ["Pe Abner, căpetenia oștirii lui Saul", "Pe Doeg, Edomitul", "Pe Ionatan, fiul lui Saul", "Pe căpetenia gărzii regale"],
-        correct: 0,
-        ref: "1 Samuel 26:14-15",
-        exp: "David a strigat către popor și către Abner, fiul lui Ner: «Nu ești tu bărbat?... Pentru ce dar n-ai păzit pe domnul tău, împăratul?»"
-    },
-    // Capitolul 27
-    {
-        id: "27_1", chapter: 27,
-        q: "Ce cetate i-a dăruit Achiș, împăratul Gatului, lui David ca să locuiască în ea cu oamenii lui?",
-        options: ["Țiclag", "Ecron", "Asdod", "Gaza"],
-        correct: 0,
-        ref: "1 Samuel 27:6",
-        exp: "În ziua aceea, Achiș i-a dat Țiclagul. De aceea Țiclagul a fost al împăraților lui Iuda până în ziua de azi."
-    },
-    {
-        id: "27_2", chapter: 27,
-        q: "Cât timp a locuit David în țara filistenilor?",
-        options: ["Un an și patru luni", "Șapte ani și șase luni", "Șase luni", "Doi ani"],
-        correct: 0,
-        ref: "1 Samuel 27:7",
-        exp: "Vremea cât a locuit David în țara filistenilor a fost de un an și patru luni."
-    },
-    // Capitolul 28
-    {
-        id: "28_1", chapter: 28,
-        q: "Unde s-a dus Saul deghizat noaptea ca să întrebe o femeie care chema morții?",
-        options: ["La En-Dor", "La Ghilboa", "La Sunem", "La Afec"],
-        correct: 0,
-        ref: "1 Samuel 28:7",
-        exp: "Slujitorii i-au spus lui Saul: «Iată, în En-Dor este o femeie care cheamă morții.»"
-    },
-    {
-        id: "28_2", chapter: 28,
-        q: "Ce veste i-a dat duhul lui Samuel lui Saul în En-Dor cu privire la ziua următoare?",
-        options: ["Că Israel va fi dat în mâinile filistenilor, iar mâine Saul și fiii lui vor fi cu el (vor muri)", "Că Saul va birui dacă se va pocăi în acea noapte", "Că David va veni să-l salveze pe muntele Ghilboa", "Că Domnul îi va mai da șapte ani de domnie"],
-        correct: 0,
-        ref: "1 Samuel 28:19",
-        exp: "Samuel i-a spus: «Domnul va da chiar pe Israel împreună cu tine în mâinile filistenilor. Mâine, tu și fiii tăi veți fi împreună cu mine.»"
-    },
-    // Capitolul 29
-    {
-        id: "29_1", chapter: 29,
-        q: "De ce au cerut domnitorii filistenilor ca David și oamenii lui să nu meargă cu ei la război împotriva lui Israel?",
-        options: ["Se temeau că în timpul luptei David se va întoarce împotriva lor ca să se împace cu Saul", "Nu aveau destulă hrană pentru cei 600 de oameni ai lui David", "Achiș primise o vedenie să-l lase pe David la Țiclag", "David era bolnav la Afec"],
-        correct: 0,
-        ref: "1 Samuel 29:4",
-        exp: "Domnitorii filistenilor au zis: «Să nu se coboare cu noi la luptă, ca să nu ne fie vrăjmaș în timpul luptei. Cu ce s-ar putea împăca omul acesta cu stăpânul său, dacă nu cu capetele oamenilor acestora?»"
-    },
-    {
-        id: "29_2", chapter: 29,
-        q: "În ce loc s-au adunat toate oștile filistenilor înainte ca Achiș să-l trimită pe David înapoi la Țiclag?",
-        options: ["La Afec", "La Izreel", "La Megido", "La Bet-Șan"],
-        correct: 0,
-        ref: "1 Samuel 29:1",
-        exp: "Filistenii și-au strâns toate oștile la Afec, iar Israel tăbărâse lângă izvorul din Izreel."
-    },
-    // Capitolul 30
-    {
-        id: "30_1", chapter: 30,
-        q: "Cine arsese Țiclagul cu foc și luase toate femeile și copiii robi în timp ce David era plecat?",
-        options: ["Amaleciții", "Filistenii", "Amoniții", "Moabiții"],
-        correct: 0,
-        ref: "1 Samuel 30:1",
-        exp: "Amaleciții năvăliseră în partea de miazăzi și în Țiclag, bătuseră Țiclagul și-l arseseră cu foc."
-    },
-    {
-        id: "30_2", chapter: 30,
-        q: "Ce lege a statornicit David în Israel după ce 200 de oameni obosiți au rămas la pârâul Besor, iar 400 au luptat și au recuperat prada?",
-        options: ["Partea celui ce se coboară la luptă să fie la fel cu partea celui ce rămâne la calabalâcuri", "Cei 400 să ia două treimi, iar cei 200 o treime", "Toată prada să fie arsă ca jertfă la Silo", "Cei obosiți să primească doar hrana, fără argint"],
-        correct: 0,
-        ref: "1 Samuel 30:24-25",
-        exp: "«Partea celui ce s-a coborât la luptă să fie la fel cu partea celui ce a rămas la calabalâcuri: să împartă împreună.»"
-    },
-    // Capitolul 31
-    {
-        id: "31_1", chapter: 31,
-        q: "Pe ce munte au murit Saul și cei trei fii ai săi (Ionatan, Abinadab și Malchi-Șua) în lupta cu filistenii?",
-        options: ["Muntele Ghilboa", "Muntele Carmel", "Muntele Tabor", "Muntele Efraim"],
-        correct: 0,
-        ref: "1 Samuel 31:1-6",
-        exp: "Bărbații lui Israel au fugit dinaintea filistenilor și au căzut uciși pe muntele Ghilboa, unde au murit Saul și cei trei fii ai săi."
-    },
-    {
-        id: "31_2", chapter: 31,
-        q: "Cine a mers toată noaptea să ia trupurile lui Saul și ale fiilor lui de pe zidul cetății Bet-Șan și le-a îngropat?",
-        options: ["Toți vitejii din Iabesul Galaadului", "Oamenii lui David din Țiclag", "Abner și oamenii din Ghibea", "Locuitorii din Betleem"],
-        correct: 0,
-        ref: "1 Samuel 31:11-13",
-        exp: "Vitejii din Iabesul Galaadului, amintindu-și cum îi salvase Saul în capitolul 11, au mers toată noaptea, au luat trupurile de pe zidul Bet-Șanului și le-au îngropat sub tamariscul din Iabes."
-    }
+  {
+    "id": "1_u",
+    "c": 1,
+    "d": "usor",
+    "q": "Cum se numeau cele două neveste ale lui Elcana, tatăl lui Samuel?",
+    "o": [
+      "Ana și Penina",
+      "Rahela și Lea",
+      "Sara și Agar",
+      "Mical și Abigail"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 1:2",
+    "exp": "Elcana avea două neveste: una se numea Ana, iar cealaltă se numea Penina."
+  },
+  {
+    "id": "1_m",
+    "c": 1,
+    "d": "mediu",
+    "q": "Ce juruință a făcut Ana la Silo dacă Domnul îi va da un fiu?",
+    "o": [
+      "Că îl va închina Domnului pentru toate zilele vieții lui și briciul nu va trece peste capul lui",
+      "Că va aduce o sută de miei ca ardere de tot în fiecare an",
+      "Că va posti patruzeci de zile în fiecare an la Silo",
+      "Că îi va face o mantie țesută cu fir de aur"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 1:11",
+    "exp": "Ana a jurat că îl va da Domnului pentru toate zilele vieții lui și că briciul nu va trece peste capul lui (făgăduință de nazireat)."
+  },
+  {
+    "id": "1_g",
+    "c": 1,
+    "d": "greu",
+    "q": "Care era genealogia exactă pe 4 generații a lui Elcana, tatăl lui Samuel, conform versetului 1?",
+    "o": [
+      "Fiul lui Ieroham, fiul lui Elihu, fiul lui Tohu, fiul lui Țuf",
+      "Fiul lui Abiel, fiul lui Țeror, fiul lui Becorat, fiul lui Afiah",
+      "Fiul lui Ahitub, fiul lui Fineas, fiul lui Eli, fiul lui Itamar",
+      "Fiul lui Obed, fiul lui Boaz, fiul lui Salmon, fiul lui Nahșon"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 1:1",
+    "exp": "Textul biblic menționează exact: «Elcana, fiul lui Ieroham, fiul lui Elihu, fiul lui Tohu, fiul lui Țuf, efraimit»."
+  },
+  {
+    "id": "2_u",
+    "c": 2,
+    "d": "usor",
+    "q": "Ce îi aducea Ana lui Samuel în fiecare an când se suia cu bărbatul ei la Silo?",
+    "o": [
+      "O mantie mică pe care i-o făcea ea",
+      "Un sul cu Legea lui Moise",
+      "O pereche de sandale din piele de vițel",
+      "Un brâu de in subțire"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 2:19",
+    "exp": "Mama lui îi făcea o mantie mică și i-o aducea în fiecare an când se suia cu bărbatul ei să aducă jertfa de peste an."
+  },
+  {
+    "id": "2_m",
+    "c": 2,
+    "d": "mediu",
+    "q": "Ce unealtă foloseau slujitorii preoților la Silo pentru a lua carne din oală în timp ce fierbea?",
+    "o": [
+      "O furculiță cu trei coarne",
+      "Un cârlig de bronz cu două vârfuri",
+      "O lingură mare de lemn de salcâm",
+      "Un clește de fier"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 2:13",
+    "exp": "Slujitorul preotului venea când fierbea carnea, având în mână o furculiță cu trei coarne, și o înfigea în oală sau în căldare."
+  },
+  {
+    "id": "2_g",
+    "c": 2,
+    "d": "greu",
+    "q": "Ce trebuia să facă cel care aducea jertfa înainte ca slujitorul preotului să ia carnea crudă, lucru pe care fiii lui Eli îl încălcau?",
+    "o": [
+      "Să se ardă mai întâi grăsimea",
+      "Să se stropească altarul de șapte ori cu sânge",
+      "Să se spele carnea în ligheanul de aramă",
+      "Să se legene pieptul înaintea Domnului"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 2:15-16",
+    "exp": "Chiar înainte ca să se ardă grăsimea, slujitorul preotului venea și zicea: «Dă carne de fript pentru preot!»"
+  },
+  {
+    "id": "3_u",
+    "c": 3,
+    "d": "usor",
+    "q": "Unde era culcat Samuel când l-a strigat Domnul prima dată în timpul nopții?",
+    "o": [
+      "În Templul Domnului, unde era chivotul lui Dumnezeu",
+      "În camera lui Eli, lângă patul acestuia",
+      "În curtea cortului, lângă altarul arderilor de tot",
+      "În casa părinților săi din Rama"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 3:3",
+    "exp": "Candela lui Dumnezeu nu se stinsese încă și Samuel era culcat în Templul Domnului, unde era chivotul lui Dumnezeu."
+  },
+  {
+    "id": "3_m",
+    "c": 3,
+    "d": "mediu",
+    "q": "De ce a spus Eli că Dumnezeu va pedepsi casa lui pentru totdeauna?",
+    "o": [
+      "Pentru că fiii lui s-au făcut vrednici de lepădat, iar el nu i-a oprit",
+      "Pentru că a furat din zeciuiala seminției lui Levi",
+      "Pentru că a lăsat candela Domnului să se stingă noaptea",
+      "Pentru că a adus foc străin pe altarul tămâierii"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 3:13",
+    "exp": "Domnul i-a spus lui Samuel că pedepsește casa lui Eli pentru nelegiuirea pe care o cunoștea: fiii lui s-au făcut vrednici de lepădat, iar el nu i-a oprit."
+  },
+  {
+    "id": "3_g",
+    "c": 3,
+    "d": "greu",
+    "q": "Ce a făcut Samuel dimineața, imediat după vedenia din noapte, înainte de a-i spune lui Eli mesajul?",
+    "o": [
+      "A deschis ușile Casei Domnului",
+      "A aprins tămâia pe altarul de aur",
+      "A curățat cenușa de pe altar",
+      "A sunat din trâmbiță pentru jertfa de dimineață"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 3:15",
+    "exp": "Samuel a rămas culcat până dimineața, apoi a deschis ușile Casei Domnului. Samuel se temea să istorisească vedenia lui Eli."
+  },
+  {
+    "id": "4_u",
+    "c": 4,
+    "d": "usor",
+    "q": "Ce au adus israeliții din Silo în tabără, crezând că îi va scăpa din mâna filistenilor?",
+    "o": [
+      "Chivotul legământului Domnului",
+      "Toiagul lui Aaron care înfrunzise",
+      "Sabia lui Iosua",
+      "Efodul mare de aur al lui Eli"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 4:3-4",
+    "exp": "Bătrânii lui Israel au hotărât să aducă de la Silo chivotul legământului Domnului, însoțit de Hofni și Fineas."
+  },
+  {
+    "id": "4_m",
+    "c": 4,
+    "d": "mediu",
+    "q": "Cum a murit bătrânul preot Eli când a auzit că chivotul lui Dumnezeu a fost luat?",
+    "o": [
+      "A căzut de pe scaun pe spate, lângă poartă, și și-a frânt gâtul",
+      "A murit lovit de o săgeată a filistenilor la poarta cetății",
+      "S-a prăbușit pe treptele Templului",
+      "A murit de inimă în timp ce se ruga în Sfânta Sfintelor"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 4:18",
+    "exp": "Când a pomenit solul de chivotul lui Dumnezeu, Eli a căzut de pe scaun pe spate, lângă poartă; și-a frânt gâtul și a murit, căci era un om bătrân și greu."
+  },
+  {
+    "id": "4_g",
+    "c": 4,
+    "d": "greu",
+    "q": "Câți oameni pedeștri din Israel au căzut în marea înfrângere în care a fost capturat chivotul?",
+    "o": [
+      "30.000 de oameni pedeștri",
+      "4.000 de oameni pedeștri",
+      "22.000 de oameni pedeștri",
+      "18.000 de oameni pedeștri"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 4:10",
+    "exp": "În prima ciocnire (v. 2) au căzut cam 4.000 de oameni, dar în marea bătălie în care s-a luat chivotul (v. 10) au căzut din Israel 30.000 de oameni pedeștri."
+  },
+  {
+    "id": "5_u",
+    "c": 5,
+    "d": "usor",
+    "q": "Unde au așezat filistenii chivotul lui Dumnezeu când l-au dus în cetatea Asdod?",
+    "o": [
+      "În casa lui Dagon, lângă Dagon",
+      "În piața centrală din Asdod",
+      "În palatul domnitorului din Asdod",
+      "Într-o peșteră păzită de ostași"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 5:2",
+    "exp": "Filistenii au dus chivotul lui Dumnezeu în casa lui Dagon și l-au așezat lângă Dagon."
+  },
+  {
+    "id": "5_m",
+    "c": 5,
+    "d": "mediu",
+    "q": "Prin ce alte două cetăți filistene a fost mutat chivotul după ce a lovit pe locuitorii din Asdod?",
+    "o": [
+      "Gat și Ecron",
+      "Gaza și Ascalon",
+      "Timna și Sorec",
+      "Soco și Azeca"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 5:8-10",
+    "exp": "Domnitorii filistenilor au hotărât să mute chivotul la Gat, iar apoi l-au trimis la Ecron."
+  },
+  {
+    "id": "5_g",
+    "c": 5,
+    "d": "greu",
+    "q": "Ce obicei religios a apărut la preoții lui Dagon din Asdod în urma căderii idolului pe prag?",
+    "o": [
+      "Nu calcă pe pragul lui Dagon din Asdod",
+      "Nu mai intră în templu decât desculți",
+      "Postesc șapte zile înainte de a aduce jertfe",
+      "Nu mai ating niciun obiect din lemn"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 5:5",
+    "exp": "«De aceea, până în ziua de azi, preoții lui Dagon și toți cei ce intră în casa lui Dagon din Asdod nu calcă pe prag.»"
+  },
+  {
+    "id": "6_u",
+    "c": 6,
+    "d": "usor",
+    "q": "Ce animale au folosit filistenii pentru a trage carul nou pe care au pus chivotul Domnului?",
+    "o": [
+      "Două vaci care alăptau și care nu trăseseră niciodată la jug",
+      "Doi boi albi fără cusur",
+      "Patru măgari tineri",
+      "Doi tauri de trei ani"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 6:7",
+    "exp": "Preoții și ghicitorii filistenilor au spus să ia două vaci care alăptează, care n-au tras la jug, și să le închidă vițeii acasă."
+  },
+  {
+    "id": "6_m",
+    "c": 6,
+    "d": "mediu",
+    "q": "În ogorul cui s-a oprit carul cu chivotul Domnului când a ajuns la Bet-Șemeș?",
+    "o": [
+      "În ogorul lui Iosua din Bet-Șemeș",
+      "În ogorul lui Abinadab",
+      "În ogorul lui Obed-Edom",
+      "În ogorul lui Boaz"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 6:14",
+    "exp": "Carul a ajuns în ogorul lui Iosua din Bet-Șemeș și s-a oprit acolo, unde era o piatră mare."
+  },
+  {
+    "id": "6_g",
+    "c": 6,
+    "d": "greu",
+    "q": "Câți bărbați din Bet-Șemeș a lovit Domnul pentru că s-au uitat în chivotul Domnului?",
+    "o": [
+      "50.070 de oameni",
+      "700 de oameni",
+      "12.000 de oameni",
+      "3.050 de oameni"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 6:19",
+    "exp": "Domnul a lovit pe oamenii din Bet-Șemeș când s-au uitat în chivotul Domnului; a lovit cincizeci de mii șaptezeci de oameni din popor."
+  },
+  {
+    "id": "7_u",
+    "c": 7,
+    "d": "usor",
+    "q": "Unde l-a adunat Samuel pe tot Israelul ca să se roage Domnului și să postească înaintea luptei cu filistenii?",
+    "o": [
+      "La Mițpa",
+      "La Silo",
+      "La Ghilgal",
+      "La Betel"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 7:5",
+    "exp": "Samuel a zis: «Strângeți pe tot Israelul la Mițpa, și eu mă voi ruga Domnului pentru voi.»"
+  },
+  {
+    "id": "7_m",
+    "c": 7,
+    "d": "mediu",
+    "q": "Ce animal a adus Samuel ca ardere de tot întreagă Domnului la Mițpa chiar în timp ce filistenii se apropiau de luptă?",
+    "o": [
+      "Un miel de lapte",
+      "Un taur de trei ani",
+      "Un berbec fără cusur",
+      "Doi țapi"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 7:9",
+    "exp": "Samuel a luat un miel de lapte și l-a adus întreg ca ardere de tot Domnului, iar Domnul a tunat cu mare vuiet împotriva filistenilor."
+  },
+  {
+    "id": "7_g",
+    "c": 7,
+    "d": "greu",
+    "q": "Care erau cele 3 cetăți pe care le vizita Samuel în fiecare an ca judecător, înainte să se întoarcă la Rama?",
+    "o": [
+      "Betel, Ghilgal și Mițpa",
+      "Silo, Nob și Ghibea",
+      "Hebron, Beer-Șeba și Dan",
+      "Sihem, Bet-Șemeș și Chiriat-Iearim"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 7:16",
+    "exp": "El se ducea în fiecare an de făcea înconjurul Betelului, Ghilgalului și Mițpei și judeca pe Israel în toate locurile acestea, apoi se întorcea la Rama."
+  },
+  {
+    "id": "8_u",
+    "c": 8,
+    "d": "usor",
+    "q": "Ce i-au cerut bătrânii lui Israel lui Samuel la Rama când el îmbătrânise?",
+    "o": [
+      "Să le pună un împărat care să-i judece, ca toate neamurile",
+      "Să-l ungă pe Ionatan ca mare preot",
+      "Să mute chivotul la Ierusalim",
+      "Să pornească război împotriva Egiptului"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 8:5",
+    "exp": "Bătrânii lui Israel i-au zis: «Iată că tu ești bătrân, și fiii tăi nu calcă pe urmele tale; acum pune un împărat peste noi ca să ne judece, cum au toate neamurile.»"
+  },
+  {
+    "id": "8_m",
+    "c": 8,
+    "d": "mediu",
+    "q": "La ce treburi casnice a spus Samuel că le va folosi împăratul pe fiicele israeliților?",
+    "o": [
+      "Să-i facă miresme, să-i facă de mâncare și să-i coacă pâine",
+      "Să țeasă corturi pentru oștire și să pască turmele",
+      "Să cânte la harfă în palatul lui",
+      "Să strângă recolta de măsline și struguri"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 8:13",
+    "exp": "El va lua pe fetele voastre să-i facă miresme, să-i facă de mâncare și să-i coacă pâine."
+  },
+  {
+    "id": "8_g",
+    "c": 8,
+    "d": "greu",
+    "q": "Ce slujbe agricole va impune împăratul fiilor lui Israel, conform avertismentului din versetul 12?",
+    "o": [
+      "Să-i are pământul, să-i secere secerișul, să-i facă arme de război și unelte pentru carele lui",
+      "Să sape fântâni în pustie și să taie cedri din Liban",
+      "Să păzească cetățile de la granița cu filistenii",
+      "Să strângă birul de la neamurile vecine"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 8:12",
+    "exp": "Împăratul va pune pe fiii lor să-i are pământul, să-i secere secerișul, să-i facă arme de război și unelte pentru carele lui."
+  },
+  {
+    "id": "9_u",
+    "c": 9,
+    "d": "usor",
+    "q": "Cu cât era Saul mai înalt decât tot poporul?",
+    "o": [
+      "De la umăr în sus",
+      "Cu un cot întreg",
+      "Cu două palme",
+      "De la piept în sus"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 9:2",
+    "exp": "Saul era tânăr și frumos, mai frumos decât oricare din copiii lui Israel, și-i întrecea pe toți în înălțime, de la umăr în sus."
+  },
+  {
+    "id": "9_m",
+    "c": 9,
+    "d": "mediu",
+    "q": "Ce dar i-a dat sluga lui Saul ca să i-l ofere omului lui Dumnezeu (Samuel)?",
+    "o": [
+      "Un sfert de siclu de argint",
+      "O jumătate de siclu de aur",
+      "Doi sicli de argint",
+      "O turtă de smochine și un burduf cu vin"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 9:8",
+    "exp": "Sluga a răspuns lui Saul: «Iată, am la mine un sfert de siclu de argint; îl voi da omului lui Dumnezeu, ca să ne arate drumul.»"
+  },
+  {
+    "id": "9_g",
+    "c": 9,
+    "d": "greu",
+    "q": "Câți oameni erau poftiți în odaia de mâncare unde Samuel i-a așezat pe Saul și pe sluga lui în capul mesei?",
+    "o": [
+      "Aproape 30 de oameni",
+      "12 oameni",
+      "70 de bătrâni",
+      "50 de oameni"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 9:22",
+    "exp": "Samuel a luat pe Saul și pe sluga lui, i-a băgat în odaia de mâncare și le-a dat locul cel dintâi între cei poftiți, care erau aproape treizeci de oameni."
+  },
+  {
+    "id": "10_u",
+    "c": 10,
+    "d": "usor",
+    "q": "Ce i-a spus Samuel lui Saul că i se va întâmpla când va întâlni o ceată de proroci coborându-se de pe înălțime?",
+    "o": [
+      "Duhul Domnului va veni peste el, va proroci cu ei și va fi prefăcut într-alt om",
+      "Va primi o sabie de aur de la căpetenia lor",
+      "Va cădea cu fața la pământ și va posti trei zile",
+      "Va cânta la harfă înaintea poporului"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 10:6",
+    "exp": "«Duhul Domnului va veni peste tine, vei proroci cu ei și vei fi prefăcut într-alt om.»"
+  },
+  {
+    "id": "10_m",
+    "c": 10,
+    "d": "mediu",
+    "q": "Ce au strigat oamenii când Samuel l-a arătat pe Saul poporului la Mițpa?",
+    "o": [
+      "«Trăiască împăratul!»",
+      "«Binecuvântat să fie Domnul, Dumnezeul lui Israel!»",
+      "«Sabia Domnului și a lui Saul!»",
+      "«Slavă Domnului în veci!»"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 10:24",
+    "exp": "Tot poporul a strigat: «Trăiască împăratul!»"
+  },
+  {
+    "id": "10_g",
+    "c": 10,
+    "d": "greu",
+    "q": "Ce aveau asupra lor cei trei oameni care se suiau la Dumnezeu la Betel și pe care Saul i-a întâlnit la stejarul din Tabor?",
+    "o": [
+      "Unul ducea trei iezi, altul trei turte de pâine și altul un burduf cu vin",
+      "Unul ducea doi miei, altul un coș cu smochine și altul untdelemn",
+      "Toți trei duceau câte un berbec și câte două pâini nedospite",
+      "Unul ducea o vițică, altul o efă de făină și altul tămâie"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 10:3",
+    "exp": "La stejarul din Tabor i-au ieșit înainte trei oameni: unul ducea trei iezi, altul ducea trei turte de pâine și altul ducea un burduf cu vin."
+  },
+  {
+    "id": "11_u",
+    "c": 11,
+    "d": "usor",
+    "q": "Câte zile de răgaz le-a dat Nahaș, Amonitul, locuitorilor din Iabesul Galaadului ca să ceară ajutor în Israel?",
+    "o": [
+      "Șapte zile",
+      "Trei zile",
+      "Zece zile",
+      "Patruzeci de zile"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 11:3",
+    "exp": "Bătrânii din Iabes i-au zis: «Dă-ne un răgaz de șapte zile, ca să trimitem soli în tot ținutul lui Israel.»"
+  },
+  {
+    "id": "11_m",
+    "c": 11,
+    "d": "mediu",
+    "q": "Ce a făcut Saul cu o pereche de boi când a auzit plânsul poporului pentru Iabesul Galaadului?",
+    "o": [
+      "I-a tăiat în bucăți și le-a trimis prin soli în tot ținutul lui Israel",
+      "I-a adus ca ardere de tot pe muntele Efraim",
+      "I-a înhămat la carul său de luptă",
+      "I-a dăruit solilor din Iabes"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 11:7",
+    "exp": "Saul a luat o pereche de boi, i-a tăiat în bucăți și le-a trimis prin soli în tot ținutul lui Israel, zicând: «Așa se va face boilor aceluia care nu va merge după Saul și după Samuel!»"
+  },
+  {
+    "id": "11_g",
+    "c": 11,
+    "d": "greu",
+    "q": "În câte cete a împărțit Saul poporul și la ce strajă a intrat în tabăra amoniților?",
+    "o": [
+      "În trei cete; a intrat în tabără la straja de dimineață",
+      "În două cete; a intrat la miezul nopții",
+      "În patru cete; a intrat la apusul soarelui",
+      "În trei cete; a intrat la amiază"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 11:11",
+    "exp": "A doua zi, Saul a împărțit poporul în trei cete; au intrat în tabără la straja de dimineață și au bătut pe amoniți până la căldura zilei."
+  },
+  {
+    "id": "12_u",
+    "c": 12,
+    "d": "usor",
+    "q": "Ce le-a cerut Samuel israeliților la Ghilgal să mărturisească despre viața și slujirea lui?",
+    "o": [
+      "Dacă a luat boul sau măgarul cuiva, dacă a asuprit pe cineva sau dacă a luat mită",
+      "Dacă a greșit vreodată în rânduiala jertfelor",
+      "Dacă le-a cerut vreodată zeciuială din turmele lor",
+      "Dacă a favorizat seminția lui Efraim"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 12:3",
+    "exp": "Samuel a întrebat poporul: «Cui i-am luat boul sau cui i-am luat măgarul? Pe cine am apucat, pe cine am asuprit și de la cine am luat mită ca să-mi închid ochii asupra lui?»"
+  },
+  {
+    "id": "12_m",
+    "c": 12,
+    "d": "mediu",
+    "q": "Ce judecători a enumerat Samuel în discursul său ca fiind trimiși de Domnul să-i izbăvească în trecut?",
+    "o": [
+      "Ierubaal (Ghedeon), Bedan, Iefta și Samuel",
+      "Otniel, Ehud, Șamgar și Barac",
+      "Debora, Samson, Eli și Otniel",
+      "Iosua, Caleb, Ghedeon și Samson"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 12:11",
+    "exp": "Textul menționează exact: «Domnul a trimis pe Ierubaal și pe Bedan, și pe Iefta și pe Samuel, și v-a izbăvit din mâna vrăjmașilor voștri.»"
+  },
+  {
+    "id": "12_g",
+    "c": 12,
+    "d": "greu",
+    "q": "Care au fost cei trei vrăjmași principali în mâna cărora i-a vândut Domnul pe israeliți când L-au uitat, enumerați de Samuel în versetul 9?",
+    "o": [
+      "Sisera (căpetenia oștirii Hațorului), filistenii și împăratul Moabului",
+      "Eglon, Iabin și Madiam",
+      "Amoniții, amaleciții și edomiții",
+      "Canaaniții, hetiții și iebusiții"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 12:9",
+    "exp": "Domnul i-a vândut în mâinile lui Sisera, căpetenia oștirii Hațorului, în mâinile filistenilor și în mâinile împăratului Moabului."
+  },
+  {
+    "id": "13_u",
+    "c": 13,
+    "d": "usor",
+    "q": "De ce a adus Saul singur arderea de tot la Ghilgal, încălcând porunca Domnului?",
+    "o": [
+      "Pentru că Samuel întârzia, iar poporul se împrăștia de lângă el de frica filistenilor",
+      "Pentru că a vrut să arate că împăratul este mai mare decât prorocul",
+      "Pentru că Samuel era bolnav la Rama",
+      "Pentru că filistenii atacaseră deja tabăra"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 13:8-11",
+    "exp": "Saul a văzut că poporul se împrăștie de lângă el, că Samuel nu vine la timpul hotărât și că filistenii sunt strânși la Micmaș."
+  },
+  {
+    "id": "13_m",
+    "c": 13,
+    "d": "mediu",
+    "q": "Unde trebuiau să se coboare israeliții ca să-și ascută fiarele de plug, coasele, securile și sapele?",
+    "o": [
+      "La filisteni",
+      "La fenicienii din Tir",
+      "La preoții din Nob",
+      "La fierarii din Ghibea"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 13:20",
+    "exp": "În tot ținutul lui Israel nu se găsea niciun fierar, așa că fiecare israelit se cobora la filisteni ca să-și ascută uneltele."
+  },
+  {
+    "id": "13_g",
+    "c": 13,
+    "d": "greu",
+    "q": "Care era prețul exact pentru ascuțirea sapelor, fiarelor de plug, furcilor cu trei coarne și securilor la filisteni?",
+    "o": [
+      "Un pim (două treimi de siclu)",
+      "Un sfert de siclu de argint",
+      "O gheră de argint",
+      "Jumătate de siclu"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 13:21",
+    "exp": "«Prețul ascuțirii era un pim pentru sape, pentru fiarele de plug, pentru furcile cu trei coarne, pentru securi și pentru îndreptat țepușele.»"
+  },
+  {
+    "id": "14_u",
+    "c": 14,
+    "d": "usor",
+    "q": "Cu cine a mers Ionatan singur să atace straja filistenilor de la Micmaș?",
+    "o": [
+      "Cu tânărul care-i purta armele",
+      "Cu Abner, vărul său",
+      "Cu 10 oameni aleși din Beniamin",
+      "Cu fratele său Abinadab"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 14:1",
+    "exp": "Ionatan a zis tânărului care-i purta armele: «Vino și să pătrundem până la straja filistenilor...» fără să spună tatălui său."
+  },
+  {
+    "id": "14_m",
+    "c": 14,
+    "d": "mediu",
+    "q": "Ce păcat a comis poporul înfometat seara, după bătălie, din cauza jurământului pripit al lui Saul?",
+    "o": [
+      "S-au aruncat asupra prăzii și au mâncat carne cu sânge",
+      "Au furat idolii de aur ai filistenilor",
+      "Au ars corturile preoților",
+      "Au ucis prizonierii care se predaseră"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 14:32",
+    "exp": "Poporul s-a aruncat asupra prăzii, a luat oi, boi și viței, i-a înjunghiat pe pământ și i-a mâncat cu sânge."
+  },
+  {
+    "id": "14_g",
+    "c": 14,
+    "d": "greu",
+    "q": "Cum se numeau cei trei fii și cele două fiice ale lui Saul menționați la finalul capitolului 14?",
+    "o": [
+      "Fiii: Ionatan, Ișvi și Malchi-Șua; fiicele: Merab și Mical",
+      "Fiii: Ionatan, Abinadab și Iș-Boșet; fiicele: Mical și Rițpa",
+      "Fiii: Ionatan, Eleazar și Malchi-Șua; fiicele: Tamar și Merab",
+      "Fiii: Abinadab, Ișvi și Eșbaal; fiicele: Mical și Abigail"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 14:49",
+    "exp": "Fiii lui Saul erau: Ionatan, Ișvi și Malchi-Șua. Cele două fete ale lui se numeau: cea mai mare Merab, și cea mai mică Mical."
+  },
+  {
+    "id": "15_u",
+    "c": 15,
+    "d": "usor",
+    "q": "Ce l-a apucat Saul de a rupt când Samuel s-a întors să plece de la Ghilgal?",
+    "o": [
+      "Poala mantalei lui Samuel",
+      "Mâneca hainei lui Samuel",
+      "Cingătoarea de in a lui Samuel",
+      "Toiagul lui Samuel"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 15:27",
+    "exp": "Pe când se întorcea Samuel să plece, Saul l-a apucat de poala mantalei, și s-a rupt. Samuel i-a zis că Domnul a rupt astăzi împărăția lui Israel de la el."
+  },
+  {
+    "id": "15_m",
+    "c": 15,
+    "d": "mediu",
+    "q": "Ce a făcut Samuel cu împăratul amalecit Agag la Ghilgal, după ce Saul îl cruțase?",
+    "o": [
+      "L-a tăiat în bucăți înaintea Domnului la Ghilgal",
+      "L-a trimis legat în lanțuri la Silo",
+      "L-a aruncat în temnița din Ghibea",
+      "L-a spânzurat de un copac"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 15:33",
+    "exp": "Samuel a zis lui Agag: «După cum sabia ta a lăsat femei fără copii, tot așa și mama ta va fi lăsată fără copii între femei.» Și Samuel a tăiat pe Agag în bucăți înaintea Domnului, la Ghilgal."
+  },
+  {
+    "id": "15_g",
+    "c": 15,
+    "d": "greu",
+    "q": "Unde și-a ridicat Saul un semn de biruință după ce i-a bătut pe amaleciți, înainte să coboare la Ghilgal?",
+    "o": [
+      "La Carmel",
+      "La Telaim",
+      "La Șur",
+      "La Havila"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 15:12",
+    "exp": "I s-a spus lui Samuel: «Saul s-a dus la Carmel, și iată că și-a ridicat un semn de biruință; apoi s-a întors și, trecând mai departe, s-a coborât la Ghilgal.»"
+  },
+  {
+    "id": "16_u",
+    "c": 16,
+    "d": "usor",
+    "q": "Cum îl descrie Biblia pe tânărul David când a fost adus de la oi înaintea lui Samuel?",
+    "o": [
+      "Bălan, cu ochi frumoși și față plăcută",
+      "Brunet, cu barbă deasă și statură uriașă",
+      "Cu părul lung până la brâu și ochi albaștri",
+      "Slab la trup, dar cu glas puternic"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 16:12",
+    "exp": "Textul biblic spune exact: «El era bălan, cu ochi frumoși și față plăcută.» (Notă: «bălan» înseamnă cu păr/ten roșcat-auriu)."
+  },
+  {
+    "id": "16_m",
+    "c": 16,
+    "d": "mediu",
+    "q": "Ce daruri a trimis Isai împăratului Saul prin fiul său David când Saul l-a chemat la curte?",
+    "o": [
+      "Un măgar încărcat cu pâine, un burduf cu vin și un ied",
+      "Zece cașuri de lapte, un berbec și două burdufuri cu untdelemn",
+      "Un coș cu smochine, struguri uscați și o harfă",
+      "Cinci miei grași și o efă de grâu prăjit"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 16:20",
+    "exp": "Isai a luat un măgar încărcat cu pâine, un burduf cu vin și un ied și le-a trimis lui Saul prin fiul său David."
+  },
+  {
+    "id": "16_g",
+    "c": 16,
+    "d": "greu",
+    "q": "Cum se numeau primii trei fii ai lui Isai pe care i-a văzut Samuel la Betleem?",
+    "o": [
+      "Eliab, Abinadab și Șama",
+      "Eliab, Șimea și Netaneel",
+      "Abinadab, Radai și Oțem",
+      "Elihu, Zeruia și Abigail"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 16:6-9",
+    "exp": "Primul a fost Eliab, al doilea Abinadab, iar al treilea Șama (numit și Șimea în alte locuri)."
+  },
+  {
+    "id": "17_u",
+    "c": 17,
+    "d": "usor",
+    "q": "Câte zile la rând a ieșit Goliat dimineața și seara să batjocorească oștirea lui Israel?",
+    "o": [
+      "Patruzeci de zile",
+      "Șapte zile",
+      "Treizeci de zile",
+      "Zece zile"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 17:16",
+    "exp": "Filisteanul înainta dimineața și seara și s-a înfățișat astfel timp de patruzeci de zile."
+  },
+  {
+    "id": "17_m",
+    "c": 17,
+    "d": "mediu",
+    "q": "Ce trebuia să aducă David de la frații lui de pe front ca dovadă că le merge bine, la porunca tatălui său Isai?",
+    "o": [
+      "O dovadă de la ei (un semn / zălog)",
+      "Scuturile lor",
+      "O scrisoare semnată de căpetenia oștirii",
+      "Un dar de la Saul"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 17:18",
+    "exp": "Isai i-a spus să ducă fraților boabe prăjite și 10 pâini, iar căpeteniei 10 cașuri de lapte, și să-i aducă o dovadă de la frații lui."
+  },
+  {
+    "id": "17_g",
+    "c": 17,
+    "d": "greu",
+    "q": "Cât cântărea platoșa de aramă a lui Goliat și cât cântărea vârful de fier al suliței lui?",
+    "o": [
+      "Platoșa cântărea 5.000 de sicli de aramă, iar vârful suliței 600 de sicli de fier",
+      "Platoșa cântărea 3.000 de sicli de aramă, iar vârful suliței 500 de sicli de fier",
+      "Platoșa cântărea 6.000 de sicli de fier, iar vârful suliței 400 de sicli de aramă",
+      "Platoșa cântărea 2.500 de sicli de aramă, iar vârful suliței 300 de sicli de fier"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 17:5-7",
+    "exp": "Platoșa lui cu solzi cântărea cinci mii de sicli de aramă, iar vârful de fier al suliței cântărea șase sute de sicli de fier."
+  },
+  {
+    "id": "18_u",
+    "c": 18,
+    "d": "usor",
+    "q": "Ce cântau femeile din toate cetățile lui Israel când David s-a întors după uciderea lui Goliat?",
+    "o": [
+      "«Saul a bătut miile lui, iar David zecile lui de mii.»",
+      "«David este unsul Domnului peste tot Israelul.»",
+      "«Slavă lui Saul și viteazului David din Betleem!»",
+      "«Filistenii au căzut înaintea tânărului păstor.»"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 18:7",
+    "exp": "Femeile cântau și își răspundeau una alteia: «Saul a bătut miile lui, iar David zecile lui de mii.»"
+  },
+  {
+    "id": "18_m",
+    "c": 18,
+    "d": "mediu",
+    "q": "Cu cine a fost măritată Merab, fata cea mare a lui Saul, deși îi fusese promisă mai întâi lui David?",
+    "o": [
+      "Cu Adriel din Mehola",
+      "Cu Palti, fiul lui Laiș",
+      "Cu Abner, fiul lui Ner",
+      "Cu Nabal din Carmel"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 18:19",
+    "exp": "Când a venit vremea să fie dată lui David Merab, fata lui Saul, ea a fost dată de nevastă lui Adriel din Mehola."
+  },
+  {
+    "id": "18_g",
+    "c": 18,
+    "d": "greu",
+    "q": "Căpetenie peste câți oameni l-a pus Saul pe David când l-a depărtat de lângă el din invidie?",
+    "o": [
+      "Căpetenie peste o mie de oameni",
+      "Căpetenie peste o sută de oameni",
+      "Căpetenie peste trei mii de oameni",
+      "Căpetenie peste cinci sute de oameni"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 18:13",
+    "exp": "Saul l-a depărtat de lângă el și l-a pus căpetenie peste o mie de oameni; și David ieșea și intra în fruntea poporului."
+  },
+  {
+    "id": "19_u",
+    "c": 19,
+    "d": "usor",
+    "q": "La cine a fugit David la Rama după ce a scăpat pe fereastră din casa lui?",
+    "o": [
+      "La Samuel",
+      "La tatăl său Isai",
+      "La preotul Ahimelec",
+      "La împăratul Achiș"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 19:18",
+    "exp": "David a fugit, a scăpat și s-a dus la Samuel, la Rama, și i-a istorisit tot ce-i făcuse Saul."
+  },
+  {
+    "id": "19_m",
+    "c": 19,
+    "d": "mediu",
+    "q": "Ce scuză le-a spus Mical trimișilor lui Saul care veniseră să-l ia pe David din pat?",
+    "o": [
+      "«Este bolnav.»",
+      "«A plecat dis-de-dimineață la Betleem.»",
+      "«S-a dus să aducă jertfă cu Samuel.»",
+      "«Doarme după straja de noapte.»"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 19:14",
+    "exp": "Când Saul a trimis oameni să ia pe David, ea a zis: «Este bolnav.»"
+  },
+  {
+    "id": "19_g",
+    "c": 19,
+    "d": "greu",
+    "q": "Câte rânduri de soli a trimis Saul la Naiot înainte să meargă el însuși, și ce au făcut toți aceștia?",
+    "o": [
+      "Trei rânduri de soli; toți au prorocit când au văzut ceata de proroci și pe Samuel",
+      "Două rânduri de soli; toți au orbit la intrarea în Rama",
+      "Patru rânduri de soli; toți s-au întors la Ghibea fără să intre",
+      "Trei rânduri de soli; toți s-au alăturat oamenilor lui David"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 19:20-21",
+    "exp": "Saul a trimis trei rânduri de soli unul după altul și de fiecare dată Duhul lui Dumnezeu a venit peste ei și au prorocit."
+  },
+  {
+    "id": "20_u",
+    "c": 20,
+    "d": "usor",
+    "q": "Ce scuză a stabilit David să spună Ionatan tatălui său pentru absența lui David de la masa de Lună Nouă?",
+    "o": [
+      "Că s-a dus în grabă la Betleem pentru o jertfă anuală a întregii familii",
+      "Că este bolnav la pat în casa lui",
+      "Că a plecat la Rama să-l vadă pe Samuel",
+      "Că păzește turmele tatălui său în pustie"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 20:6",
+    "exp": "David i-a zis lui Ionatan să spună că i-a dat voie să alerge până la Betleem, cetatea lui, pentru că acolo se face o jertfă anuală pentru toată familia."
+  },
+  {
+    "id": "20_m",
+    "c": 20,
+    "d": "mediu",
+    "q": "Care era locul obișnuit al lui Saul la masa ospățului de Lună Nouă?",
+    "o": [
+      "Lângă perete",
+      "În mijlocul mesei, între Abner și Ionatan",
+      "Lângă ușa sălii",
+      "Pe un tron înalt de fildeș"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 20:25",
+    "exp": "Împăratul s-a așezat pe scaunul lui ca de obicei, lângă perete; Ionatan s-a sculat și Abner s-a așezat lângă Saul, dar locul lui David a rămas gol."
+  },
+  {
+    "id": "20_g",
+    "c": 20,
+    "d": "greu",
+    "q": "Spre ce parte a pietrei Ezel trebuia să stea ascuns David în a treia zi, așteptând săgețile lui Ionatan?",
+    "o": [
+      "Spre miazăzi (în partea de miazăzi a pietrei Ezel)",
+      "Spre răsărit",
+      "Spre miazănoapte",
+      "Spre apus"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 20:19, 41",
+    "exp": "Textul precizează: «Să stai lângă piatra Ezel» (v. 19), iar în v. 41: «David s-a sculat de la miazăzi de piatra aceea și s-a aruncat cu fața la pământ.»"
+  },
+  {
+    "id": "21_u",
+    "c": 21,
+    "d": "usor",
+    "q": "Ce armă a primit David de la preotul Ahimelec la Nob?",
+    "o": [
+      "Sabia lui Goliat, filisteanul, învelită într-o haină după efod",
+      "Sulița lui Saul",
+      "Un arc de aramă și o tolbă cu săgeți",
+      "Un scut de aur din cortul Domnului"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 21:9",
+    "exp": "Preotul a zis: «Iată sabia lui Goliat, filisteanul, pe care l-ai omorât în valea Terebinților; este învelită într-o haină, după efod.»"
+  },
+  {
+    "id": "21_m",
+    "c": 21,
+    "d": "mediu",
+    "q": "Ce condiție a pus preotul Ahimelec pentru ca oamenii lui David să poată mânca din pâinea sfințită?",
+    "o": [
+      "Să se fi ferit de femei (să fie curați)",
+      "Să postească până la apusul soarelui",
+      "Să se spele în ligheanul de aramă",
+      "Să aducă un miel ca jertfă de mulțumire"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 21:4",
+    "exp": "Preotul a răspuns lui David: «N-am pâine obișnuită la îndemână, ci este numai pâine sfințită: numai să se fi ferit tinerii de femei!»"
+  },
+  {
+    "id": "21_g",
+    "c": 21,
+    "d": "greu",
+    "q": "Cine era prezent la Nob în ziua în care a venit David la preotul Ahimelec și ce funcție avea?",
+    "o": [
+      "Doeg, Edomitul, căpetenia păstorilor lui Saul",
+      "Abner, căpetenia oștirii lui Saul",
+      "Șimei, căpetenia gărzii regale",
+      "Țiba, slujitorul casei lui Saul"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 21:7",
+    "exp": "Acolo, în ziua aceea, oprit înaintea Domnului, era un om dintre slujitorii lui Saul, numit Doeg, Edomitul, căpetenia păstorilor lui Saul."
+  },
+  {
+    "id": "22_u",
+    "c": 22,
+    "d": "usor",
+    "q": "La ce împărat și în ce țară și-a dus David tatăl și mama ca să fie în siguranță?",
+    "o": [
+      "La împăratul Moabului, la Mițpa în Moab",
+      "La împăratul Achiș în Gat",
+      "La împăratul Tirului în Fenicia",
+      "La împăratul Edomului"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 22:3",
+    "exp": "David s-a dus de acolo la Mițpa, în Moab, și a zis împăratului Moabului: «Dă voie tatălui meu și mamei mele să vină la voi până voi ști ce va face Dumnezeu cu mine.»"
+  },
+  {
+    "id": "22_m",
+    "c": 22,
+    "d": "mediu",
+    "q": "Care dintre fiii lui Ahimelec a scăpat de măcelul de la Nob și a fugit la David?",
+    "o": [
+      "Abiatar",
+      "Țadoc",
+      "Ionatan",
+      "Ahimaaț"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 22:20",
+    "exp": "A scăpat un fiu al lui Ahimelec, fiul lui Ahitub, numit Abiatar, și a fugit la David."
+  },
+  {
+    "id": "22_g",
+    "c": 22,
+    "d": "greu",
+    "q": "În ce pădure din țara lui Iuda a plecat David la sfatul prorocului Gad?",
+    "o": [
+      "În pădurea Heret",
+      "În pădurea Efraim",
+      "În pădurea Carmel",
+      "În pădurea Zif"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 22:5",
+    "exp": "Prorocul Gad a zis lui David: «Nu sta în cetățuie, ci du-te și intră în țara lui Iuda.» David a plecat și a ajuns în pădurea Heret."
+  },
+  {
+    "id": "23_u",
+    "c": 23,
+    "d": "usor",
+    "q": "Ce a cerut David de la preotul Abiatar când a vrut să-L întrebe pe Domnul dacă Saul va coborî la Cheila?",
+    "o": [
+      "Efodul",
+      "Chivotul",
+      "Sulul Legii",
+      "Urim și Tumim"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 23:9",
+    "exp": "David a zis preotului Abiatar: «Adu efodul încoace!»"
+  },
+  {
+    "id": "23_m",
+    "c": 23,
+    "d": "mediu",
+    "q": "Cine a venit pe furiș la David în pustia Zif, la Horeș, ca să-i întărească încrederea în Dumnezeu?",
+    "o": [
+      "Ionatan, fiul lui Saul",
+      "Prorocul Gad",
+      "Samuel",
+      "Fratele său Eliab"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 23:16",
+    "exp": "Ionatan, fiul lui Saul, s-a sculat și s-a dus la David în Horeș și i-a întărit încrederea în Dumnezeu."
+  },
+  {
+    "id": "23_g",
+    "c": 23,
+    "d": "greu",
+    "q": "Cum s-a numit stânca din pustia Maon unde Saul era pe punctul de a-l înconjura pe David când a venit vestea năvălirii filistenilor?",
+    "o": [
+      "Sela-Hamahlecot (Stânca Despărțirii)",
+      "Eben-Ezer",
+      "Boțeț",
+      "Piatra Ezel"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 23:28",
+    "exp": "Saul s-a întors din urmărirea lui David și a ieșit înaintea filistenilor. De aceea locul acela s-a numit Sela-Hamahlecot."
+  },
+  {
+    "id": "24_u",
+    "c": 24,
+    "d": "usor",
+    "q": "De ce nu i-a lăsat David pe oamenii săi să-l ucidă pe Saul în peștera din En-Ghedi?",
+    "o": [
+      "Pentru că Saul era unsul Domnului",
+      "Pentru că se temea de oștirea lui Abner",
+      "Pentru că Ionatan îl rugase să nu o facă",
+      "Pentru că Saul era înarmat"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 24:6",
+    "exp": "David a zis oamenilor săi: «Să mă ferească Domnul să fac împotriva domnului meu, care este unsul Domnului, o așa faptă, ca să pun mâna pe el!»"
+  },
+  {
+    "id": "24_m",
+    "c": 24,
+    "d": "mediu",
+    "q": "Cu ce s-a comparat David pe sine însuși când a strigat după Saul în afara peșterii din En-Ghedi?",
+    "o": [
+      "Cu un câine mort și cu un purece",
+      "Cu o oaie rătăcită și o pasăre",
+      "Cu un fir de praf și o umbră",
+      "Cu un cerb urmărit pe munți"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 24:14",
+    "exp": "«Împotriva cui a pornit împăratul lui Israel? Pe cine urmărești tu? Un câine mort, un purece!»"
+  },
+  {
+    "id": "24_g",
+    "c": 24,
+    "d": "greu",
+    "q": "Câți oameni aleși din tot Israelul luase Saul cu el ca să-l caute pe David pe stâncile țapilor sălbatici la En-Ghedi?",
+    "o": [
+      "3.000 de oameni aleși",
+      "600 de oameni",
+      "1.000 de oameni",
+      "10.000 de oameni"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 24:2",
+    "exp": "Saul a luat trei mii de oameni aleși din tot Israelul și s-a dus să caute pe David și pe oamenii lui pe stâncile țapilor sălbatici."
+  },
+  {
+    "id": "25_u",
+    "c": 25,
+    "d": "usor",
+    "q": "Cu ce ocazie l-a trimis David pe tinerii săi la Nabal ca să-i ceară merinde?",
+    "o": [
+      "Când Nabal își tundea oile la Carmel",
+      "La sărbătoarea Corturilor",
+      "La nunta fiului lui Nabal",
+      "La sfârșitul secerișului"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 25:4",
+    "exp": "David a auzit în pustie că Nabal își tunde oile și a trimis zece tineri la el."
+  },
+  {
+    "id": "25_m",
+    "c": 25,
+    "d": "mediu",
+    "q": "Cu câți oameni înarmați cu săbii a pornit David să nimicească casa lui Nabal înainte să-i iasă Abigail înainte?",
+    "o": [
+      "400 de oameni (iar 200 au rămas la calabalâcuri)",
+      "600 de oameni",
+      "300 de oameni",
+      "150 de oameni"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 25:13",
+    "exp": "Aproape patru sute de oameni s-au suit după David și două sute au rămas la calabalâcuri."
+  },
+  {
+    "id": "25_g",
+    "c": 25,
+    "d": "greu",
+    "q": "Care era lista exactă a darurilor pe care Abigail le-a încărcat pe măgari pentru David și oamenii lui?",
+    "o": [
+      "200 pâini, 2 burdufuri cu vin, 5 oi pregătite, 5 măsuri de grâu prăjit, 100 turte de stafide și 200 legături de smochine",
+      "100 pâini, 5 burdufuri cu vin, 10 oi, 2 efe de făină și 50 turte de smochine",
+      "200 pâini, 10 burdufuri cu untdelemn, 7 viței și 100 coșuri cu struguri",
+      "50 pâini, 3 burdufuri cu vin, 5 miei și 100 turte de stafide"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 25:18",
+    "exp": "Abigail a luat: 200 de pâini, 2 burdufuri cu vin, 5 oi pregătite, 5 măsuri de grâu prăjit, 100 de turte de stafide și 200 de legături de smochine."
+  },
+  {
+    "id": "26_u",
+    "c": 26,
+    "d": "usor",
+    "q": "Ce voia să facă Abișai cu sulița lui Saul când au intrat noaptea în tabără, dar David l-a oprit?",
+    "o": [
+      "Să-l pironească pe Saul în pământ dintr-o singură lovitură",
+      "Să-l ia prizonier și să-l ducă în peșteră",
+      "Să-l lovească pe Abner în timp ce dormea",
+      "Să rupă sulița în două"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 26:8",
+    "exp": "Abișai a zis lui David: «Lasă-mă să-l pironesc cu sulița în pământ dintr-o singură lovitură, ca să nu mai fie nevoie să-i dau a doua lovitură.»"
+  },
+  {
+    "id": "26_m",
+    "c": 26,
+    "d": "mediu",
+    "q": "De ce dormeau Saul și toată oștirea lui atât de adânc încât nu i-au simțit pe David și Abișai?",
+    "o": [
+      "Pentru că Domnul trimisese peste ei un somn adânc",
+      "Pentru că băuseră mult vin la ospăț",
+      "Pentru că mărșăluiseră două zile fără oprire",
+      "Pentru că străjerii părăsiseră posturile"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 26:12",
+    "exp": "Nimeni nu i-a văzut și nimeni nu s-a deșteptat; toți dormeau, căci Domnul trimisese peste ei un somn adânc."
+  },
+  {
+    "id": "26_g",
+    "c": 26,
+    "d": "greu",
+    "q": "Pe cine îl mai întrebase David înainte de a coborî în tabăra lui Saul, dar care nu a mers cu el (spre deosebire de Abișai)?",
+    "o": [
+      "Pe Ahimelec, Hetitul",
+      "Pe Ioab, fiul Țeruiei",
+      "Pe Asael",
+      "Pe Benaia"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 26:6",
+    "exp": "David a luat cuvântul și, vorbind lui Ahimelec, Hetitul, și lui Abișai, fiul Țeruiei, fratele lui Ioab, a zis: «Cine vrea să se coboare cu mine în tabără la Saul?» Și Abișai a răspuns: «Eu mă voi coborî cu tine.»"
+  },
+  {
+    "id": "27_u",
+    "c": 27,
+    "d": "usor",
+    "q": "De ce a hotărât David să treacă în țara filistenilor, la împăratul Achiș?",
+    "o": [
+      "S-a gândit în inima lui că într-o zi va pieri de mâna lui Saul dacă rămâne în Israel",
+      "Pentru că era foamete mare în țara lui Iuda",
+      "Pentru că Achiș i-a promis jumătate din împărăția lui",
+      "Pentru că Samuel îi poruncise să cucerească Gat-ul"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 27:1",
+    "exp": "David și-a zis în sine: «Într-o zi voi pieri de mâna lui Saul; nimic nu este mai bine pentru mine decât să fug în țara filistenilor.»"
+  },
+  {
+    "id": "27_m",
+    "c": 27,
+    "d": "mediu",
+    "q": "Ce îi spunea David lui Achiș când se întorcea din expedițiile de pradă, ca să-l facă să creadă că luptă împotriva lui Israel?",
+    "o": [
+      "Că năvălise spre miazăzi de Iuda, spre miazăzi de ierahmeeliți și spre miazăzi de cheniți",
+      "Că a jefuit cetățile din seminția lui Beniamin",
+      "Că a atacat tabăra lui Abner lângă Ghibea",
+      "Că a prădat satele din jurul Betleemului"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 27:10",
+    "exp": "Când Achiș întreba unde au năvălit, David răspundea: «Spre miazăzi de Iuda, spre miazăzi de ierahmeeliți și spre miazăzi de cheniți.»"
+  },
+  {
+    "id": "27_g",
+    "c": 27,
+    "d": "greu",
+    "q": "Asupra căror trei popoare năvălea de fapt David din Țiclag, fără să lase în viață nici bărbat, nici femeie?",
+    "o": [
+      "Gheșuriții, ghirziții și amaleciții",
+      "Amoniții, moabiții și edomiții",
+      "Hetiții, iebusiții și amoritiții",
+      "Madianiții, ismaeliții și cheniții"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 27:8",
+    "exp": "David și oamenii lui se suiau și năvăleau asupra gheșuriților, ghirziților și amaleciților, căci neamurile acestea locuiau din vechime ținutul acela."
+  },
+  {
+    "id": "28_u",
+    "c": 28,
+    "d": "usor",
+    "q": "De ce a apelat Saul la femeia din En-Dor care chema morții?",
+    "o": [
+      "Pentru că Domnul nu-i mai răspundea nici prin vise, nici prin Urim, nici prin proroci",
+      "Pentru că voia să afle unde este ascuns David",
+      "Pentru că voia să găsească chivotul legământului",
+      "Pentru că îl durea rana de la o săgeată filisteană"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 28:6",
+    "exp": "Saul a întrebat pe Domnul, dar Domnul nu i-a răspuns nici prin vise, nici prin Urim, nici prin proroci."
+  },
+  {
+    "id": "28_m",
+    "c": 28,
+    "d": "mediu",
+    "q": "Cum l-a descris femeia din En-Dor pe Samuel când l-a văzut ridicându-se din pământ?",
+    "o": [
+      "Un bătrân care se scoală și este învelit cu o mantie",
+      "Un tânăr îmbrăcat în efod de in alb",
+      "Un împărat cu o coroană de aur pe cap",
+      "Un ostaș înarmat cu sabie și scut"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 28:14",
+    "exp": "Femeia i-a zis lui Saul: «Este un bătrân care se scoală, și este învelit cu o mantie.» Saul a înțeles că era Samuel."
+  },
+  {
+    "id": "28_g",
+    "c": 28,
+    "d": "greu",
+    "q": "Ce i-a pregătit femeia din En-Dor lui Saul ca să mănânce și să prindă putere înainte de plecare?",
+    "o": [
+      "Un vițel gras din casă și turte nedospite",
+      "Un miel fript și pâine dospită",
+      "Făină prăjită, smochine și vin",
+      "Carne de berbec și caș de lapte"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 28:24",
+    "exp": "Femeia avea în casă un vițel gras, pe care l-a înjunghiat în grabă; a luat apoi făină, a frământat-o și a copt din ea turte nedospite."
+  },
+  {
+    "id": "29_u",
+    "c": 29,
+    "d": "usor",
+    "q": "În ce parte a oștirii filistene mărșăluiau David și oamenii lui alături de Achiș?",
+    "o": [
+      "În ariergardă (în urma oștirii), cu Achiș",
+      "În avangardă (în fruntea oștirii)",
+      "Pe flancul drept al carelor",
+      "În mijlocul oștirii"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 29:2",
+    "exp": "Domnitorii filistenilor înaintau cu sutele și cu miile lor, iar David și oamenii lui mergeau în urmă, cu Achiș."
+  },
+  {
+    "id": "29_m",
+    "c": 29,
+    "d": "mediu",
+    "q": "Ce mărturie frumoasă i-a dat împăratul filistean Achiș lui David când l-a trimis înapoi la Țiclag?",
+    "o": [
+      "Că este plăcut înaintea lui ca un înger al lui Dumnezeu și că n-a găsit nimic rău în el",
+      "Că este cel mai bun căpitan din toată Filistia",
+      "Că îi va dărui jumătate din prada de la Ghilboa",
+      "Că îl va pune domnitor peste Gat"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 29:6, 9",
+    "exp": "Achiș i-a spus: «Știu că ești plăcut înaintea mea ca un înger al lui Dumnezeu; dar domnitorii filistenilor au zis să nu te sui cu noi la luptă.»"
+  },
+  {
+    "id": "29_g",
+    "c": 29,
+    "d": "greu",
+    "q": "Când anume i-a spus Achiș lui David să plece din tabăra de la Afec?",
+    "o": [
+      "Dis-de-dimineață, îndată ce se va lumina de ziuă",
+      "La miezul nopții, pe ascuns",
+      "La apusul soarelui, după ce pleacă domnitorii",
+      "La amiază, în văzul tuturor"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 29:10-11",
+    "exp": "«Scoală-te dar dis-de-dimineață, tu și slujitorii stăpânului tău care au venit cu tine; sculați-vă dis-de-dimineață și plecați îndată ce se va lumina de ziuă.»"
+  },
+  {
+    "id": "30_u",
+    "c": 30,
+    "d": "usor",
+    "q": "Cum se numeau cele două neveste ale lui David care fuseseră luate roabe din Țiclag de către amaleciți?",
+    "o": [
+      "Ahinoam din Izreel și Abigail din Carmel",
+      "Mical și Merab",
+      "Bat-Șeba și Maaca",
+      "Hagit și Abital"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 30:5",
+    "exp": "Cele două neveste ale lui David fuseseră și ele luate roabe: Ahinoam din Izreel și Abigail din Carmel, nevasta lui Nabal."
+  },
+  {
+    "id": "30_m",
+    "c": 30,
+    "d": "mediu",
+    "q": "Cum au reușit David și oamenii lui să dea de urma cetei de amaleciți în pustie?",
+    "o": [
+      "Au găsit pe câmp un tânăr egiptean părăsit de stăpânul său amalecit pentru că se îmbolnăvise",
+      "Au urmărit urmele de sânge lăsate de cămile",
+      "Un înger le-a arătat drumul la pârâul Besor",
+      "Au prins o iscoadă amalecită lângă Țiclag"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 30:11-13",
+    "exp": "Au găsit pe câmp un om egiptean care nu mâncase pâine și nu băuse apă de trei zile și trei nopți; acesta fusese părăsit de stăpânul lui amalecit și i-a călăuzit pe oameni la tabăra amaleciților."
+  },
+  {
+    "id": "30_g",
+    "c": 30,
+    "d": "greu",
+    "q": "Câți tineri amaleciți au scăpat cu viață din bătălia cu David și cum au fugit?",
+    "o": [
+      "400 de tineri care au încălecat pe cămile și au fugit",
+      "200 de tineri care au fugit pe cai",
+      "150 de oameni care s-au ascuns în munți",
+      "50 de călăreți"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 30:17",
+    "exp": "David i-a bătut din zorii zilei până în seara zilei următoare; și n-a scăpat niciunul din ei, afară de patru sute de tineri care au încălecat pe cămile și au fugit."
+  },
+  {
+    "id": "31_u",
+    "c": 31,
+    "d": "usor",
+    "q": "Cum a murit împăratul Saul pe muntele Ghilboa?",
+    "o": [
+      "S-a aruncat în propria lui sabie, după ce cel ce-i purta armele s-a temut să-l lovească",
+      "A fost ucis de sulița împăratului Achiș",
+      "A căzut de pe carul lui de luptă în prăpastie",
+      "A fost luat prizonier și ucis la Bet-Șan"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 31:4",
+    "exp": "Saul și-a luat sabia și s-a aruncat în ea, văzând că cel ce-i purta armele se temea foarte tare să-l străpungă."
+  },
+  {
+    "id": "31_m",
+    "c": 31,
+    "d": "mediu",
+    "q": "Unde au pus filistenii armele lui Saul și unde i-au atârnat trupul după ce l-au găsit a doua zi?",
+    "o": [
+      "Armele în casa Astarteelor, iar trupul pe zidul cetății Bet-Șan",
+      "Armele în casa lui Dagon din Asdod, iar trupul pe porțile Gatului",
+      "Armele la Afec, iar trupul pe muntele Ghilboa",
+      "Armele în templul din Ecron, iar trupul în piața din Gaza"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 31:10",
+    "exp": "Au pus armele lui Saul în casa Astarteelor și i-au atârnat trupul pe zidul Bet-Șanului."
+  },
+  {
+    "id": "31_g",
+    "c": 31,
+    "d": "greu",
+    "q": "Ce au făcut vitejii din Iabesul Galaadului cu trupurile lui Saul și ale fiilor lui înainte de a le îngropa oasele sub tamarisc?",
+    "o": [
+      "Le-au ars la Iabes, apoi le-au luat oasele, le-au îngropat și au postit șapte zile",
+      "Le-au uns cu mir și aromate și au plâns treizeci de zile",
+      "Le-au dus la Ghibea și le-au pus în mormântul lui Chis",
+      "Le-au spălat în Iordan și au postit trei zile"
+    ],
+    "a": 0,
+    "ref": "1 Samuel 31:12-13",
+    "exp": "Au luat trupurile de pe zidul Bet-Șanului, s-au întors la Iabes și le-au ars acolo; apoi le-au luat oasele, le-au îngropat sub tamariscul din Iabes și au postit șapte zile."
+  }
 ];
 
+let selectedDiff = 'toate';
 let currentQuiz = [];
 let currentIndex = 0;
 let sessionCorrect = 0;
 let answeredCurrent = false;
 
-// Progres salvat în localStorage: { "1_1": true, "1_2": false ... }
-let userProgress = JSON.parse(localStorage.getItem('samuel1_progress')) || {};
+let userProgress = JSON.parse(localStorage.getItem('samuel1_v2_progress')) || {};
+
+const diffLabels = {
+    'usor': 'Ușor • General',
+    'mediu': 'Mediu • Detaliat',
+    'greu': 'Greu • Foarte Specific'
+};
 
 function initDropdown() {
     const select = document.getElementById('chapter-select');
@@ -1039,6 +2010,14 @@ function initDropdown() {
         opt.textContent = `Capitolul ${i}`;
         select.appendChild(opt);
     }
+}
+
+function setDifficulty(diff) {
+    selectedDiff = diff;
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.diff === diff);
+    });
+    startQuiz();
 }
 
 function updateGlobalStats() {
@@ -1055,19 +2034,24 @@ function updateGlobalStats() {
 function startQuiz() {
     const mode = document.getElementById('chapter-select').value;
     
+    let pool = questionsDB;
+    if (selectedDiff !== 'toate') {
+        pool = pool.filter(q => q.d === selectedDiff);
+    }
+
     if (mode === 'all') {
-        currentQuiz = [...questionsDB];
+        currentQuiz = [...pool];
     } else if (mode === 'random20') {
-        currentQuiz = [...questionsDB].sort(() => Math.random() - 0.5).slice(0, 20);
+        currentQuiz = [...pool].sort(() => Math.random() - 0.5).slice(0, 20);
     } else if (mode === 'unanswered') {
-        currentQuiz = questionsDB.filter(q => userProgress[q.id] !== true);
+        currentQuiz = pool.filter(q => userProgress[q.id] !== true);
         if (currentQuiz.length === 0) {
-            alert("Felicitări! Ai răspuns corect la toate întrebările din 1 Samuel! Vom porni un test complet pentru recapitulare.");
-            currentQuiz = [...questionsDB];
+            alert("Felicitări! Ai răspuns corect la toate întrebările din această categorie! Pornim o recapitulare completă.");
+            currentQuiz = [...pool];
         }
     } else {
         const chapNum = parseInt(mode);
-        currentQuiz = questionsDB.filter(q => q.chapter === chapNum);
+        currentQuiz = pool.filter(q => q.c === chapNum);
     }
 
     currentIndex = 0;
@@ -1087,7 +2071,12 @@ function renderQuestion() {
     answeredCurrent = false;
     const q = currentQuiz[currentIndex];
     
-    document.getElementById('q-chapter').textContent = `1 Samuel • Capitolul ${q.chapter}`;
+    document.getElementById('q-chapter').textContent = `1 Samuel • Capitolul ${q.c}`;
+    
+    const diffBadge = document.getElementById('q-diff-badge');
+    diffBadge.textContent = diffLabels[q.d];
+    diffBadge.className = `diff-badge ${q.d}`;
+
     document.getElementById('q-counter').textContent = `Întrebarea ${currentIndex + 1} din ${currentQuiz.length}`;
     document.getElementById('q-text').textContent = q.q;
     document.getElementById('session-tally').textContent = `Corecte în acest test: ${sessionCorrect} din ${currentIndex}`;
@@ -1103,10 +2092,9 @@ function renderQuestion() {
     const optionsList = document.getElementById('options-list');
     optionsList.innerHTML = '';
 
-    // Amestecăm opțiunile păstrând evidența răspunsului corect
-    let indexedOptions = q.options.map((text, idx) => ({
+    let indexedOptions = q.o.map((text, idx) => ({
         text: text,
-        isCorrect: idx === q.correct
+        isCorrect: idx === q.a
     }));
     indexedOptions.sort(() => Math.random() - 0.5);
 
@@ -1154,7 +2142,7 @@ function handleAnswer(selectedBtn, isCorrect, indexedOptions) {
         feedbackTitle.textContent = "✕ Răspuns greșit!";
     }
 
-    localStorage.setItem('samuel1_progress', JSON.stringify(userProgress));
+    localStorage.setItem('samuel1_v2_progress', JSON.stringify(userProgress));
     updateGlobalStats();
 
     const currentSessionPct = Math.round((sessionCorrect / (currentIndex + 1)) * 100);
@@ -1188,10 +2176,10 @@ function showSummary() {
     document.getElementById('summary-circle').style.background = `conic-gradient(var(--secondary) ${pct}%, var(--border) ${pct}%)`;
 
     let message = "";
-    if (pct === 100) message = "Excelent! Ai răspuns fără greșeală, ca un adevărat campion la Talantul în Negoț!";
-    else if (pct >= 80) message = "Foarte bine! Stăpânești foarte bine textul din 1 Samuel.";
+    if (pct === 100) message = "Excelent! Ai răspuns fără greșeală, pregătit de finala la Talantul în Negoț!";
+    else if (pct >= 80) message = "Foarte bine! Stăpânești foarte bine detaliile din 1 Samuel.";
     else if (pct >= 50) message = "Bun început! Mai recapitulează capitolele unde ai greșit.";
-    else message = "Mai ai nevoie de lectură atentă din 1 Samuel. Încearcă din nou pe capitole!";
+    else message = "Mai ai nevoie de lectură atentă din 1 Samuel. Încearcă pe niveluri de dificultate!";
 
     document.getElementById('summary-text').innerHTML = `Ai răspuns corect la <strong>${sessionCorrect} din ${currentQuiz.length}</strong> întrebări (${pct}%).<br>${message}`;
 
@@ -1203,12 +2191,11 @@ function renderChapterGrid() {
     grid.innerHTML = '';
 
     for (let c = 1; c <= 31; c++) {
-        const chapQs = questionsDB.filter(q => q.chapter === c);
+        const chapQs = questionsDB.filter(q => q.c === c);
         const solved = chapQs.filter(q => userProgress[q.id] === true).length;
         const pill = document.createElement('div');
         pill.className = 'chap-pill' + (solved === chapQs.length ? ' mastered' : '');
         pill.innerHTML = `<span>Cap. ${c}</span> <strong>${solved}/${chapQs.length}</strong>`;
-        pill.style.cursor = 'pointer';
         pill.title = `Click pentru a testa Capitolul ${c}`;
         pill.onclick = () => {
             document.getElementById('chapter-select').value = c.toString();
@@ -1220,14 +2207,13 @@ function renderChapterGrid() {
 
 function resetProgress() {
     if (confirm("Sigur vrei să ștergi tot progresul salvat și să o iei de la 0%?")) {
-        localStorage.removeItem('samuel1_progress');
+        localStorage.removeItem('samuel1_v2_progress');
         userProgress = {};
         updateGlobalStats();
         startQuiz();
     }
 }
 
-// Inițializare la încărcare
 initDropdown();
 updateGlobalStats();
 startQuiz();
